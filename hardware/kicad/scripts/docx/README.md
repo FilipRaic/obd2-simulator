@@ -6,10 +6,8 @@ zip archive directly. These are the tools that do it. They moved here from
 `../Pisani dio/Slike za rad/alati/` on 15.08.2026., because generators belong
 with the code and only generated files belong next to the document.
 
-Their main subject is the device's technical documentation
-(`../OBD2_Simulator_Dokumentacija/`), which is built from Markdown, but nothing
-here is tied to one document - the target is an argument, so the same tools
-serve the written documentation and the purchase lists.
+Nothing here is tied to one document. The target is an argument, so the same
+tools serve any `.docx` built from Markdown and the purchase lists.
 
 | Script | What it does |
 |---|---|
