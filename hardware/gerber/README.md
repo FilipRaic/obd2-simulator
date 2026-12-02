@@ -87,8 +87,18 @@ The paste layers are deliberately left out: the board is hand-soldered and no
 steel stencil is ordered. If one is ever needed, add `F_Paste.gtp` and
 `B_Paste.gbp`.
 
-The ordering procedure, the parameters to enter and the checks to run before
-uploading are described in chapter 1 of the technical documentation.
+The ordering procedure and the parameters to enter are on the **Building the
+device** page of the wiki. Before uploading, open the package in a Gerber viewer
+(`gerbv`, KiCad's GerbView or the fabricator's own) and check that:
+
+- the outline is a closed 130 x 115 mm rectangle,
+- all four mounting holes are there, one in each corner, with centres
+  **120 x 105 mm** apart,
+- the bottom layer carries the ground pour and the top layer the tracks,
+- the holes line up with the pads.
+
+A top view printed at 1:1 without scaling gives the same check with a ruler:
+the mounting holes must measure 120 x 105 mm centre to centre.
 
 | File | Layer |
 |---|---|
