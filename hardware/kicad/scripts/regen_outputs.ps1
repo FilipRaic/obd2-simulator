@@ -16,9 +16,10 @@ $fig  = if ($env:OBD2_DRAWING_DIR) { $env:OBD2_DRAWING_DIR }
         else { Join-Path $repo "..\Pisani dio\Slike za rad\crtezi-ploce" }
 New-Item -ItemType Directory -Force $fig | Out-Null
 # The interactive board view is a website artefact and lives with the rest of
-# the website material. Override the destination with OBD2_WEB_DIR.
+# the website in web/, which GitHub Pages publishes. Override the destination
+# with OBD2_WEB_DIR.
 $web  = if ($env:OBD2_WEB_DIR) { $env:OBD2_WEB_DIR }
-        else { Join-Path $repo "..\Website and GitHub" }
+        else { Join-Path $repo "web" }
 if (-not (Test-Path $web)) { throw "website folder not found: $web" }
 
 Write-Output "== renders =="
@@ -55,12 +56,12 @@ if (Test-Path $chrome) {
 }
 
 Write-Output "== interactive view =="
-# The page is a web artefact, not something needed to build the board, so since
-# 15.08.2026. it lives with the rest of the website material. Regenerating it
-# from here keeps it in step with the board. It carries its own EN/HR switch,
-# with English as the default, like every other page in that folder.
-# The output path is the one index.html links to from its Hardware section. If
-# it is ever changed, change it there too, and in Website and GitHub\README.md.
+# The page is a web artefact, not something needed to build the board, so it
+# lives with the rest of the website in web/. Regenerating it from here keeps
+# it in step with the board. It carries its own EN/HR switch, with English as
+# the default, like every other page there.
+# The output path is the one web/index.html links to from its Hardware section
+# and the one web/sitemap.xml lists. If it is ever changed, change both.
 & "$k\python.exe" "$hw\kicad\scripts\generate_pcb_html.py" $pcb "$web\OBD2-board-v0.7\index.html"
 
 Write-Output "== schematics and diagrams, English (repository) =="

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The site's pages for search engines. Submit https://filipraic.github.io/obd2-simulator/sitemap.xml in Google Search Console. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://filipraic.github.io/obd2-simulator/</loc>
+    </url>
+    <url>
+        <loc>https://filipraic.github.io/obd2-simulator/feedback.html</loc>
+    </url>
+    <url>
+        <loc>https://filipraic.github.io/obd2-simulator/UI-demo/</loc>
+    </url>
+    <url>
+        <loc>https://filipraic.github.io/obd2-simulator/OBD2-board-v0.7/</loc>
+    </url>
+</urlset>

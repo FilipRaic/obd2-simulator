@@ -84,7 +84,8 @@ neither.
 | `schema1-4.svg`, `blok.svg`, `canchain.svg` | `../../` (`hardware/`) | `generate_figures.py`, English. The only schematics a GitHub visitor gets |
 | `fig/zones.svg`, `fig/nets.svg`, `fig/ip2368.svg` | `fig/` | tracked in git since 30.08.2026. and embedded in `hardware/README.md` |
 | `tehnicki-crtez-pcb-v07.svg` / `.png` | `../../../../Pisani dio/Slike za rad/crtezi-ploce/` | `generate_drawing.py`, Croatian, a documentation figure. **Outside the repository** |
-| `OBD2-board-v0.7/index.html` | `../../../../Website and GitHub/` | `generate_pcb_html.py`. **Outside the repository**, and never edited by hand |
+| `OBD2-board-v0.7/index.html` | `../../../web/` | `generate_pcb_html.py`, published by GitHub Pages. Never edited by hand |
+| `social-preview.png` | `../../../web/` | `generate_social_preview.py`, the image a shared link to the website shows |
 
 Two traps worth knowing before running it:
 
