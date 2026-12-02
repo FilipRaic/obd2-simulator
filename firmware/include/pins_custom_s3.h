@@ -66,19 +66,19 @@ constexpr int PIN_UART0_RX    = 44;  // J6 pin 2
 // three-level resistor ladder (idle ~3,3 V / 10 k ladder ~1,96 V / 0 V),
 // decoded in ui/input.cpp.
 // ENC1 = BI Technologies EN11-HSB1AQ20, incremental, 20 detents/turn, with
-// push switch (board v0.8). It replaced the RK12L12 potentiometer: A took
+// push switch. It replaced the RK12L12 potentiometer: A took
 // over the old POT net on GPIO1, B and the switch use two module pins that
 // were previously unconnected. GPIO1 is still an ADC pin but is now used
 // digitally.
 //
-// Board v0.9/v0.9b fit an external filter on all three contacts, so the
+// The board fits an external filter on all three contacts, so the
 // internal pull-ups are no longer the only thing holding the lines: 100 R in
 // series at the contact (R38-R40), then a 10 k pull-up and 47 nF to ground
 // (R32-R34, C31-C33), and 1 nF at the module pin (C34-C36). The rise time is
 // therefore ~650 us to the input threshold, which is well inside the ~5 ms
 // edge spacing of the fastest realistic turn - the ISR decoding below does not
 // need to change. (This comment used to say "no external parts are fitted",
-// which stopped being true with board v0.9.)
+// which stopped being true once the filter was added.)
 constexpr int PIN_ENC_A       = 1;   // quadrature channel A (was PIN_POT)
 constexpr int PIN_ENC_B       = 38;  // quadrature channel B
 constexpr int PIN_ENC_SW      = 39;  // encoder push switch, active low
