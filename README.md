@@ -53,10 +53,8 @@ The wiki is written for someone using or rebuilding the device. The files in
 this repository are the record of how it was built and why. Its pages are kept
 in [`wiki/`](wiki/) and copied to the repository wiki by
 [`.github/workflows/wiki.yml`](.github/workflows/wiki.yml), so a fix to a wiki
-page is an ordinary pull request. The wiki is in
-English, which is the language of the project. A Croatian translation of the
-same pages exists but is not published yet, and if it goes up it will take an
-`-HR` suffix, leaving the page names below unchanged.
+page is an ordinary pull request. The wiki is in English, which is the
+language of the project.
 
 | Question | Wiki page | In this repository |
 |---|---|---|

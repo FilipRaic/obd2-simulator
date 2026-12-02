@@ -45,7 +45,7 @@ Developing and testing diagnostic tools and applications normally requires a rea
 
 ## Licence and standards
 
-All source code, schematics and PCB files are published under the **MIT licence** (the `LICENSE` file in the repository), so you may freely use, modify and distribute them, including for commercial purposes, as long as the attribution notice is kept. The software is supplied without warranty. Code and identifiers are written in English, and the project documentation is available in Croatian and English.
+All source code, schematics and PCB files are published under the **MIT licence** (the `LICENSE` file in the repository), so you may freely use, modify and distribute them, including for commercial purposes, as long as the attribution notice is kept. The software is supplied without warranty. Code, identifiers and the project documentation are written in English.
 
 > **Note on standards:** the texts of the SAE J1979, ISO 15031-5, ISO 15765 and ISO 11898 standards are copyrighted and are **not** part of the repository. For implementation details the project relies on publicly available format descriptions and on its own measurements.
 

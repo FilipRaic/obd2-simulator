@@ -35,7 +35,7 @@ Thank you for your interest in contributing. The project is open source and cont
 
 ## Conventions
 
-- **Language:** all code, identifiers, comments and commit messages are written **in English**. The project documentation (wiki, guides) is available in Croatian and English.
+- **Language:** all code, identifiers, comments and commit messages are written **in English**, and so is the project documentation (this wiki and the READMEs).
 - **Standard:** C++17, no exceptions and no RTTI, no dynamic allocation in the hot path of CAN traffic handling.
 - **Architecture:** respect the split into modules (`can`, `obd`, `sim`, `ui`, `storage`, `hal`) and the communication between FreeRTOS tasks exclusively through message queues. Access to the SPI bus only through the HAL mutex.
 - **Protocol:** all constants and formulas of the SAE J1979 / ISO 15031-5 standards live in the `obd` module. Do not copy the text of the standards into the repository, they are copyrighted.
