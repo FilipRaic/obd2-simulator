@@ -21,6 +21,11 @@
 #include <freertos/queue.h>
 #include <cstring>
 
+#if defined(LATENCY_PROBE)
+#include "hal/latency_probe.h"
+#include <esp_timer.h>
+#endif
+
 // ── Task-owned state ─────────────────────────────────────────────────────────
 static CanDriver         s_can;
 static DtcBank           s_bank;
@@ -35,8 +40,62 @@ static char              s_scenario_name[app::SCENARIO_NAME_MAX] = "Factory defa
 static char              s_vin[18];
 static float             s_default_values[SENSOR_COUNT];
 
+#if defined(LATENCY_PROBE)
+// ── Response-latency probe (custom-board-latency build only) ─────────────────
+// What is measured: from the falling edge of the MCP2515 interrupt line, which
+// is the end of a received request frame, to the return of CanDriver::send(),
+// which is the moment the transmit request for the response has been issued.
+// It is the time the device needs to turn a request into a response, without
+// the controller's own delays at either end.
+//
+// s_rx_us is the stamp of a request that has not been answered yet, valid
+// while s_rx_pending is set. The interrupt sets both, the first response frame
+// consumes them, and the task clears the flag once the request has been dealt
+// with, so a request that gets no answer (an unsupported PID) never lends its
+// stamp to the next. Both are 32 bits wide on purpose: a 64-bit value could be
+// read half-written, because the interrupt can land between the two words.
+// Unsigned subtraction keeps the difference right across the 71-minute wrap.
+static volatile uint32_t s_rx_us      = 0;
+static volatile bool     s_rx_pending = false;
+static latency::Probe   s_probe;
+
+static void latency_print_counts(Print& out, const char* label) {
+    out.printf("# %s %u dropped %u saturated %u unstamped %u\n", label,
+               static_cast<unsigned>(s_probe.count()),
+               static_cast<unsigned>(s_probe.dropped()),
+               static_cast<unsigned>(s_probe.saturated()),
+               static_cast<unsigned>(s_probe.unstamped()));
+}
+
+void can_latency_reset() { s_probe.reset(); }
+
+void can_latency_status(Print& out) { latency_print_counts(out, "status samples"); }
+
+// Format read by tools/elm327/latency_stats.py. Keep the two in step.
+void can_latency_dump(Print& out) {
+    s_probe.freeze(true);
+    vTaskDelay(pdMS_TO_TICKS(20));     // let a response in flight finish
+    out.println("# latency-probe v1");
+    out.println("# build " __DATE__ " " __TIME__);
+    latency_print_counts(out, "samples");
+    out.println("kind,us");
+    for (uint16_t i = 0; i < s_probe.count(); ++i)
+        out.printf("%u,%u\n", static_cast<unsigned>(s_probe.kind(i)),
+                   static_cast<unsigned>(s_probe.micros(i)));
+    out.println("# end");
+    out.flush();
+    s_probe.freeze(false);
+}
+#endif
+
 // ── MCP2515 interrupt: minimal by design ─────────────────────────────────────
 static void IRAM_ATTR can_isr(void*) {
+#if defined(LATENCY_PROBE)
+    if (!s_rx_pending) {
+        s_rx_us      = static_cast<uint32_t>(esp_timer_get_time());
+        s_rx_pending = true;
+    }
+#endif
     BaseType_t woken = pdFALSE;
     xSemaphoreGiveFromISR(s_rx_sem, &woken);
     portYIELD_FROM_ISR(woken);
@@ -45,7 +104,19 @@ static void IRAM_ATTR can_isr(void*) {
 // ── Platform hooks required by the protocol core (iso_tp.h) ──────────────────
 
 void can_send_frame(const CanFrame& frame) {
+#if defined(LATENCY_PROBE)
+    if (!(s_can_ok && s_can.send(frame))) return;
+    ++s_tx_count;
+    if (s_rx_pending) {
+        const uint32_t now = static_cast<uint32_t>(esp_timer_get_time());
+        s_probe.add(now - s_rx_us, frame.data[0]);
+        s_rx_pending = false;
+    } else {
+        s_probe.note_unstamped();
+    }
+#else
     if (s_can_ok && s_can.send(frame)) ++s_tx_count;
+#endif
 }
 
 // Called by iso_tp_send between the First Frame and the Consecutive Frames.
@@ -234,6 +305,9 @@ static void can_task(void*) {
         while (s_can_ok && s_can.receive(frame)) {
             ++s_rx_count;
             process_obd_request(frame, s_bank);
+#if defined(LATENCY_PROBE)
+            s_rx_pending = false;   // answered or not, this request is done
+#endif
         }
         if (trace) Serial.printf("[can] it%u rx done\n", iter);
         Serial.flush();

@@ -4,7 +4,14 @@
 #include <Arduino.h>
 #include <SPI.h>
 
-static const SPISettings kSpiSettings(20000000, MSBFIRST, SPI_MODE0);
+// Adjustable only so the diagnostic console can look for the clock at which
+// writes start to stay written (flash_fs::chip_selftest). Nothing else
+// changes it.
+static uint32_t s_clock_hz = 20000000;
+#define kSpiSettings SPISettings(s_clock_hz, MSBFIRST, SPI_MODE0)
+
+void     W25Q128::set_clock(uint32_t hz) { s_clock_hz = hz; }
+uint32_t W25Q128::clock()                { return s_clock_hz; }
 
 // Instructions
 static constexpr uint8_t CMD_JEDEC_ID     = 0x9F;
@@ -56,6 +63,16 @@ void W25Q128::command(uint8_t cmd) {
     SPI.beginTransaction(kSpiSettings);
     digitalWrite(cs_pin_, LOW);
     SPI.transfer(cmd);
+    digitalWrite(cs_pin_, HIGH);
+    SPI.endTransaction();
+}
+
+void W25Q128::raw(const uint8_t* tx, size_t ntx, uint8_t* rx, size_t nrx) {
+    hal::SpiLock lock;
+    SPI.beginTransaction(kSpiSettings);
+    digitalWrite(cs_pin_, LOW);
+    for (size_t i = 0; i < ntx; ++i) SPI.transfer(tx[i]);
+    for (size_t i = 0; i < nrx; ++i) rx[i] = SPI.transfer(0x00);
     digitalWrite(cs_pin_, HIGH);
     SPI.endTransaction();
 }

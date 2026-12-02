@@ -40,6 +40,11 @@ firmware/tools/elm327/reconnect_test.txt
 firmware/tools/elm327/response_time.txt
 firmware/tools/elm327/service_tests.txt
 firmware/tools/elm327/soak_test.txt
+firmware/tools/elm327/soak_test.csv
+firmware/tools/elm327/scenario_test.txt
+firmware/tools/elm327/latency_pc*.csv
+# Flash images read back from a board
+*.bin
 
 # Third-party router, 58 MB. See hardware/kicad/tools/README.md for where to
 # get it and which version the board was routed with.

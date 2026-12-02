@@ -1,21 +1,25 @@
 """Minimal ELM327 client and OBD-II decoding helpers.
 
-Written for the bring-up of the v0.7 board, where a diagnostic adapter is the
-only working link to the simulator: the board's own USB path is dead, so
-nothing can be instrumented from inside the firmware.
+Written for the bring-up of the v0.7 board, to exercise the simulator the way
+a workshop would: through a diagnostic adapter on the OBD-II connector, with no
+help from inside the firmware.
 
 The adapter is reached over a virtual serial port. A Bluetooth ELM327 pairs as
 an outgoing COM port, a USB one enumerates directly. Every script here takes
 the port name as its first argument and falls back to DEFAULT_PORT.
 """
 
+import os
 import time
 from collections import namedtuple
 
 import serial
 
 DEFAULT_PORT = "COM5"
-DEFAULT_BAUD = 38400
+# 38400 is what ELM327 clones use. A Bluetooth port ignores the value. A wired
+# adapter with a genuine STN chip usually sits at 115200: set the environment
+# variable ELM327_BAUD for that one instead of editing this file.
+DEFAULT_BAUD = int(os.environ.get("ELM327_BAUD", "38400"))
 
 # No echo, no line feeds, spaces on so raw bytes stay readable, headers on so
 # the CAN ID is part of the evidence, and the protocol pinned to ISO 15765-4
@@ -95,6 +99,45 @@ def payload(response):
     for frame in got[1:]:
         out += frame[1:]
     return out[:total]
+
+
+def classify(response):
+    """Sort an adapter response into one of four outcomes.
+
+    "data"           at least one CAN frame came back
+    "no_data"        the adapter waited and the simulator stayed silent
+    "adapter_error"  the adapter itself reported a fault (CAN ERROR, ?, ...)
+    "empty"          nothing arrived at all, not even the prompt
+
+    The distinction matters for long runs: only "no_data" with a live adapter
+    says anything about the simulator.
+    """
+    text = response.strip().upper()
+    if not text:
+        return "empty"
+    if "NO DATA" in text:
+        return "no_data"
+    # Before looking for frames: "FB ERROR" would otherwise pass as a frame,
+    # because "FB" is a valid hex byte.
+    if "ERROR" in text:
+        return "adapter_error"
+    if frames(response):
+        return "data"
+    return "adapter_error"
+
+
+def identify(elm):
+    """What the tool says about itself, as raw strings.
+
+    ATI is the ELM327 version string, STI answers only on a genuine STN chip
+    (a clone replies "?", which is the evidence that it is one), AT@1 is the
+    device description, ATDP the negotiated protocol, ATRV the supply voltage
+    the adapter measures on pin 16.
+    """
+    out = {}
+    for text in ("ATI", "STI", "AT@1", "ATDP", "ATRV"):
+        out[text], _ = elm.command(text, wait=3.0)
+    return out
 
 
 def decode_dtc(high, low):

@@ -17,7 +17,7 @@
 #define crash_stage(n) ((void)0)
 #endif
 #include "storage/storage.h"
-#if defined(BRINGUP_DIAG)
+#if defined(BRINGUP_DIAG) || defined(LATENCY_PROBE)
 #include "storage/flash_fs.h"
 #endif
 #include "storage/usb_msc_device.h"
@@ -83,7 +83,81 @@ void setup() {
 #endif
 }
 
+#if defined(BRINGUP_DIAG) || defined(LATENCY_PROBE)
+// Storage keys, shared by the consoles of both diagnostic builds on UART0
+// (header J6). They act only when pressed, so the latency build can carry
+// them without disturbing its measurement:
+//   m    print the mount summary once
+//   x    hex dump of the first four 512-byte sectors of the flash volume
+//   FF   reformat the volume and mount it again. Two capital F within five
+//        seconds, so a stray character on the line cannot erase anything.
+//   WW   flash chip self-test: registers, WRITE ENABLE, then erase, program
+//        and read back the last four 4 KB sectors. Same two-key guard as FF.
+// Anything else, line endings included, is ignored.
+static void storage_key(int c) {
+    static uint32_t armed_at = 0;
+    static uint32_t w_armed_at = 0;
+    if (c == 'W') {
+        if (w_armed_at != 0 && millis() - w_armed_at < 5000) {
+            w_armed_at = 0;
+            storage::FsGuard guard;
+            flash_fs::chip_selftest(Serial);
+        } else {
+            w_armed_at = millis() | 1;
+            Serial.println("[chip] send W once more within 5 s to erase and "
+                           "program the last four flash sectors");
+        }
+    } else if (c == 'm') {
+        Serial.printf("[fs] %s\n", flash_fs::mount_summary());
+    } else if (c == 'x') {
+        storage::FsGuard guard;
+        flash_fs::dump_sectors(Serial, 0, 4);
+    } else if (c == 'F') {
+        if (armed_at != 0 && millis() - armed_at < 5000) {
+            armed_at = 0;
+            Serial.println("[fs] reformatting");
+            Serial.flush();
+            bool ok;
+            {
+                storage::FsGuard guard;
+                ok = flash_fs::reformat();
+            }
+            Serial.printf("[fs] reformat %s\n", ok ? "ok, mounted" : "FAILED");
+            Serial.printf("[fs] %s\n", flash_fs::mount_summary());
+            Serial.println("[fs] power-cycle the board so storage starts on the new volume");
+        } else {
+            armed_at = millis() | 1;
+            Serial.println("[fs] send F once more within 5 s to erase the volume");
+        }
+    }
+    Serial.flush();
+}
+#endif
+
+#if defined(LATENCY_PROBE)
+// Console of the latency build, on UART0 (header J6):
+//   d  dump the samples    r  reset    s  one status line
+// plus the storage keys above.
+static void latency_console() {
+    while (Serial.available() > 0) {
+        const int c = Serial.read();
+        switch (c) {
+        case 'd': can_latency_dump(Serial);   break;
+        case 'r': can_latency_reset();
+                  Serial.println("# reset");  break;
+        case 's': can_latency_status(Serial); break;
+        default:  storage_key(c);             break;
+        }
+    }
+}
+#endif
+
 #if defined(BRINGUP_DIAG)
+// Console of the diagnostic build: the storage keys only.
+static void diag_console() {
+    while (Serial.available() > 0) storage_key(Serial.read());
+}
+
 // Repeated SPI probe, added 22.08.2026.
 //
 // Everything about this fault has to be read off a boot log that arrives over
@@ -142,7 +216,14 @@ static void bringup_spi_probe() {
 void loop() {
 #if defined(BRINGUP_DIAG)
     bringup_spi_probe();
-    vTaskDelay(pdMS_TO_TICKS(3000));
+    // Three seconds between probes, with the console polled in between.
+    for (int i = 0; i < 30; ++i) {
+        diag_console();
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+#elif defined(LATENCY_PROBE)
+    latency_console();
+    vTaskDelay(pdMS_TO_TICKS(50));
 #else
     vTaskDelay(pdMS_TO_TICKS(1000));
 #endif
