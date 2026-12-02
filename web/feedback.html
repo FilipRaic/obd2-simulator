@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBD-II Simulator - feedback</title>
+    <meta name="description"
+          content="Report a bug, suggest an idea, ask a question or send a compatibility report for the OBD-II Simulator, an open-source ECU simulator board.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0b0f14">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://filipraic.github.io/obd2-simulator/feedback.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OBD-II Simulator">
+    <meta property="og:url" content="https://filipraic.github.io/obd2-simulator/feedback.html">
+    <meta property="og:title" content="OBD-II Simulator - feedback">
+    <meta property="og:description" content="Report a bug, suggest an idea, ask a question or send a compatibility report for the OBD-II Simulator, an open-source ECU simulator board.">
+    <meta property="og:image" content="https://filipraic.github.io/obd2-simulator/social-preview.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="OBD-II Simulator, an open-source ECU simulator board">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet">
+    <!-- Favicon: the MIL "check engine" lamp from the hero, inlined so the page stays a single file.
+         SVG for modern browsers, the PNG below is the fallback for those that ignore SVG icons. -->
+    <link rel="icon" type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b0f14'/%3E%3Cg transform='translate(12 12) scale(.92) translate(-12 -12)'%3E%3Cpath fill='%23ffb000' d='M7 4h10l2 3h3v2h-2v7a2 2 0 0 1-2 2h-1a2 2 0 1 1-4 0h-2a2 2 0 1 1-4 0H6a2 2 0 0 1-2-2v-5H2V9h2l3-5zm1.2 2L6.5 9h11l-1.7-3H8.2zM6 11v5h12v-5H6z'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" sizes="32x32"
+          href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADRklEQVR4nOxXXUhTcRT//be7jza3oS6LEDPLolKYFWVfEEYPghbUi/bUQ1LgwwgSC3ozsKTPR6UMeqmIqAdpBJmSlJMsZ2ofPphiBErt08193O32v3dtc7ldp+X24g9297/3nHvO+Z97zvmfw2AOlDpdkZRjjBywC4QYCKDCfwCV5wHHWai8/iBhb3sdjrEIjUQWKk3OaUgkN+mDLCwjqDEzCIWMHpe1nb+XCsp1+rOEkFaqXI5lBq+D6jomU6qmAj5PP1HodBulkA1SghppBPWEGwFslioUGiMhOII0Q/C2BDMMVX4IGQNXztCLYU4sJkTFdj8aqmexGNwyrcKLQfGQIqCZptbpOTEmOcPhY4sN+bkhLAY2N0FZYzZ+uiSifAwWQONRT1T50IQUdo+4wGx1CCUFQfrPobXOhRM3dKL8oh4oXsui77IdchnwbVqCnRez4WfFPxfvsQ/NNhTmhY1ueqLC21FZlD40STfhlqRmwMtLdpQXs8K66qoW3Z9SKxOVBh8en3MlpFW3aNE1EpOT1J81e71R5R3v5Skr52GyKNA1LEuJNy4GDIUsmmvcwrq0gI0+L1oThOmCA4uBXhsL2rEpCerbNcKa/wRJDcihAXRwa2CesG35QXoNYqlwewl6viT2SJwBVhocPZ/DjDs2BKBWAtMOgq8/FkyWhNiyjkWeTjTL4w2wjDOovBJOG3OTTUinzmE56to0WArunHGhZp9PlEc8qdOAFQNWDEiaX8PfGSELavf7hN+/gJeVDEk9cP+1Ak6P+MGTChz0WL7XrUxKFz2MCOFgWM8KR+uz807aNMdonUMyXOsId+0N1R5UlMQqKEuL5vHrWqEnsEwwtCNPvhHREse/ODAerox8d1NZ5o/S7tJdRcrrao0yzgCTRY5XI6kdXgt2RBFkKUOopVVt9yYWD94o/lLA0bYtgJMHfDCPMnjYq8CMN7X4Jiptrpn26XuQAXAc1yfhRyZkCDQyzESuzi5lGGlvJgYTNhgslwYD3mk6JlmpAVVIL4xel/W50J7wM5pMrpykeXd4uefDP8Npvcf5q42/j/ZHAf/sgFQpe0S4SLYTPZ2altaJzFfKj+fv6Oaehgh7atZp74zQfgMAAP//wA0nXQAAAAZJREFUAwAFfxUFmc6mqgAAAABJRU5ErkJggg==">
+    <style>
+        :root {
+            --bg: #0b0f14;
+            --panel: #111823;
+            --panel-2: #0e141d;
+            --line: #1e2936;
+            --ink: #e8eef4;
+            --ink-dim: #8fa0b0;
+            --ink-faint: #5c6b7a;
+            --amber: #ffb000; /* MIL "check engine" amber */
+            --amber-soft: rgba(255, 176, 0, .12);
+            --ok: #37c978; /* CAN dominant / pass */
+            --mono: 'IBM Plex Mono', ui-monospace, monospace;
+            --disp: 'Saira Condensed', sans-serif;
+            --body: 'Barlow', system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important
+            }
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--body);
+            font-size: 17px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--amber);
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        a:focus-visible, button:focus-visible, select:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 2px
+        }
+
+        .wrap {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        .eyebrow {
+            font-family: var(--mono);
+            font-size: .78rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--ink-faint)
+        }
+
+        h1, h2, h3 {
+            font-family: var(--disp);
+            text-transform: uppercase;
+            letter-spacing: .02em;
+            line-height: 1.05
+        }
+
+        h2 {
+            font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+            font-weight: 600;
+            margin: .35em 0 .8em
+        }
+
+        section {
+            padding: 72px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        /* ---------- header ---------- */
+        header.site {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(11, 15, 20, .88);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            height: 58px
+        }
+
+        .brand {
+            font-family: var(--disp);
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: .06em;
+            color: var(--ink);
+            text-transform: uppercase
+        }
+
+        .brand .dot {
+            color: var(--amber)
+        }
+
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap
+        }
+
+        /* Phones: the menu goes onto its own row under the brand and the
+           language switch, instead of pushing the page wider than the screen. */
+        @media (max-width: 760px) {
+            .nav {
+                height: auto;
+                flex-wrap: wrap;
+                padding-top: 12px;
+                padding-bottom: 12px;
+                row-gap: 8px
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                margin-left: 0;
+                gap: 6px 16px
+            }
+
+            .lang {
+                margin-left: auto
+            }
+        }
+
+        .nav-links a {
+            color: var(--ink-dim);
+            font-size: .92rem
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+            text-decoration: none
+        }
+
+        /* ---------- language switcher ---------- */
+        .lang {
+            display: flex;
+            flex: none;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+        .lang button {
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--ink-faint);
+            font-family: var(--mono);
+            font-size: .76rem;
+            letter-spacing: .1em;
+            padding: 6px 10px;
+            transition: background .15s, color .15s
+        }
+
+        .lang button + button {
+            border-left: 1px solid var(--line)
+        }
+
+        .lang button:hover {
+            color: var(--ink)
+        }
+
+        .lang button[aria-pressed="true"] {
+            background: var(--amber-soft);
+            color: var(--amber)
+        }
+
+        /* ---------- hero ---------- */
+        .hero {
+            padding: 88px 0 72px;
+            border-top: none;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(600px 300px at 80% 0%, rgba(255, 176, 0, .07), transparent 70%),
+            repeating-linear-gradient(0deg, transparent 0 34px, rgba(255, 255, 255, .018) 34px 35px);
+        }
+
+        .hero .wrap {
+            position: relative
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 7vw, 4.6rem);
+            font-weight: 700;
+            margin: .4em 0 .25em
+        }
+
+        .hero h1 .thin {
+            color: var(--ink-dim);
+            font-weight: 500
+        }
+
+        .lede {
+            max-width: 640px;
+            color: var(--ink-dim);
+            font-size: 1.08rem
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 14px;
+            margin-top: 34px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: var(--disp);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            font-weight: 600;
+            font-size: .95rem;
+            padding: 13px 26px;
+            border: 1px solid var(--amber);
+            border-radius: 4px;
+            color: var(--amber);
+            transition: background .15s, color .15s
+        }
+
+        .btn:hover {
+            background: var(--amber);
+            color: #14100a;
+            text-decoration: none
+        }
+
+        .btn.primary {
+            background: var(--amber);
+            color: #14100a
+        }
+
+        .btn.primary:hover {
+            background: #ffc23d;
+            border-color: #ffc23d
+        }
+
+        .btn.ghost {
+            border-color: var(--line);
+            color: var(--ink-dim)
+        }
+
+        .btn.ghost:hover {
+            background: var(--panel);
+            color: var(--ink)
+        }
+
+
+        .aside-note {
+            font-size: .85rem;
+            color: var(--ink-faint);
+            margin-top: 12px;
+            max-width: 680px
+        }
+
+        .mil-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px
+        }
+
+        .mil-lamp {
+            width: 38px;
+            height: 38px;
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel-2)
+        }
+
+        .mil-lamp svg {
+            width: 24px;
+            height: 24px;
+            fill: #3a4552;
+            transition: fill .2s, filter .2s
+        }
+
+        .mil-lamp.on svg {
+            fill: var(--amber);
+            filter: drop-shadow(0 0 7px rgba(255, 176, 0, .8))
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            margin-top: 52px;
+            border-radius: 6px;
+            overflow: hidden
+        }
+
+        .stat {
+            background: var(--panel-2);
+            padding: 18px 20px
+        }
+
+        .stat b {
+            display: block;
+            font-family: var(--mono);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--ink)
+        }
+
+        .stat span {
+            font-size: .82rem;
+            color: var(--ink-faint)
+        }
+
+        /* ---------- demo (signature) ---------- */
+        .demo-box {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel);
+            overflow: hidden
+        }
+
+        .demo-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--line);
+            background: var(--panel-2);
+            font-family: var(--mono);
+            font-size: .8rem;
+            color: var(--ink-faint)
+        }
+
+        .demo-head .led {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ok);
+            box-shadow: 0 0 6px rgba(55, 201, 120, .7)
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns:280px 1fr
+        }
+
+        @media (max-width: 760px) {
+            .demo-grid {
+                grid-template-columns:1fr
+            }
+        }
+
+        .demo-side {
+            border-right: 1px solid var(--line);
+            padding: 20px
+        }
+
+        @media (max-width: 760px) {
+            .demo-side {
+                border-right: none;
+                border-bottom: 1px solid var(--line)
+            }
+        }
+
+        .demo-side label {
+            display: block;
+            font-size: .85rem;
+            color: var(--ink-dim);
+            margin: 14px 0 6px
+        }
+
+        .demo-side select {
+            width: 100%;
+            background: var(--panel-2);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 10px 12px;
+            font-family: var(--mono);
+            font-size: .9rem
+        }
+
+        .toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+            cursor: pointer;
+            background: none;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 10px 12px;
+            width: 100%;
+            color: var(--ink-dim);
+            font-family: var(--body);
+            font-size: .9rem;
+            text-align: left
+        }
+
+        .toggle .sw {
+            width: 34px;
+            height: 18px;
+            border-radius: 9px;
+            background: #2a3542;
+            position: relative;
+            flex: none;
+            transition: background .15s
+        }
+
+        .toggle .sw::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--ink-dim);
+            transition: left .15s, background .15s
+        }
+
+        .toggle.on {
+            color: var(--amber);
+            border-color: rgba(255, 176, 0, .4)
+        }
+
+        .toggle.on .sw {
+            background: var(--amber-soft)
+        }
+
+        .toggle.on .sw::after {
+            left: 18px;
+            background: var(--amber)
+        }
+
+        .send {
+            margin-top: 18px;
+            width: 100%;
+            cursor: pointer;
+            font-family: var(--disp);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            font-weight: 600;
+            font-size: .95rem;
+            padding: 12px;
+            background: var(--amber);
+            border: none;
+            border-radius: 4px;
+            color: #14100a
+        }
+
+        .send:hover {
+            background: #ffc23d
+        }
+
+        .demo-out {
+            padding: 20px;
+            font-family: var(--mono);
+            font-size: .88rem
+        }
+
+        .frame {
+            margin-bottom: 18px
+        }
+
+        .frame .tag {
+            font-size: .72rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--ink-faint)
+        }
+
+        .frame .bytes {
+            margin-top: 6px;
+            padding: 12px 14px;
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            color: var(--ink);
+            word-spacing: .35em;
+            overflow-x: auto;
+            white-space: nowrap
+        }
+
+        .frame .bytes .id {
+            color: var(--amber)
+        }
+
+        .frame .bytes .pad {
+            color: var(--ink-faint)
+        }
+
+        .decoded {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-top: 1px dashed var(--line);
+            padding-top: 14px
+        }
+
+        .decoded .val {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--ok)
+        }
+
+        .decoded .val.mil-on {
+            color: var(--amber)
+        }
+
+        .decoded .unit {
+            color: var(--ink-dim)
+        }
+
+        .decoded .formula {
+            width: 100%;
+            font-size: .78rem;
+            color: var(--ink-faint)
+        }
+
+        .demo-note {
+            font-family: var(--body);
+            font-size: .85rem;
+            color: var(--ink-faint);
+            margin-top: 14px
+        }
+
+        /* ---------- features ---------- */
+        .grid {
+            display: grid;
+            grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px
+        }
+
+        .card {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel);
+            padding: 24px
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: .5em;
+            color: var(--ink)
+        }
+
+        .card p {
+            font-size: .95rem;
+            color: var(--ink-dim)
+        }
+
+        .card .k {
+            font-family: var(--mono);
+            font-size: .75rem;
+            color: var(--amber);
+            letter-spacing: .1em;
+            display: block;
+            margin-bottom: 10px
+        }
+
+        /* ---------- hardware / tables ---------- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .92rem
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        th {
+            font-family: var(--mono);
+            font-size: .74rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            font-weight: 500
+        }
+
+        td {
+            color: var(--ink-dim)
+        }
+
+        td:first-child {
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: .85rem
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel)
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns:1fr 1fr;
+            gap: 32px;
+            align-items: start
+        }
+
+        @media (max-width: 860px) {
+            .two-col {
+                grid-template-columns:1fr
+            }
+        }
+
+        .lead-p {
+            color: var(--ink-dim);
+            max-width: 680px;
+            margin-bottom: 28px
+        }
+
+        /* ---------- steps ---------- */
+        .steps {
+            counter-reset: step;
+            display: grid;
+            gap: 0;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden
+        }
+
+        .step {
+            counter-increment: step;
+            display: grid;
+            grid-template-columns:70px 1fr;
+            background: var(--panel);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .step:last-child {
+            border-bottom: none
+        }
+
+        .step::before {
+            content: counter(step, decimal-leading-zero);
+            font-family: var(--mono);
+            color: var(--amber);
+            font-size: .95rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 22px;
+            border-right: 1px solid var(--line);
+            background: var(--panel-2)
+        }
+
+        .step div {
+            padding: 20px 22px
+        }
+
+        .step b {
+            color: var(--ink);
+            font-weight: 600
+        }
+
+        .step p {
+            font-size: .93rem;
+            color: var(--ink-dim);
+            margin-top: 4px
+        }
+
+        code {
+            font-family: var(--mono);
+            font-size: .85em;
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            padding: 2px 6px;
+            color: var(--ink)
+        }
+
+        /* ---------- footer ---------- */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 44px 0;
+            color: var(--ink-faint);
+            font-size: .88rem
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+        /* ---------- feedback form ---------- */
+        /* hidden must win over the display rules below */
+        [hidden] {
+            display: none !important
+        }
+
+        .fb {
+            max-width: 760px;
+            display: grid;
+            gap: 18px;
+            margin-top: 8px
+        }
+
+        .fb fieldset {
+            border: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .fb legend, .fb .lbl {
+            font-family: var(--mono);
+            font-size: .75rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            margin-bottom: 8px;
+            display: block;
+            width: 100%
+        }
+
+        .fb .opt {
+            text-transform: none;
+            letter-spacing: 0
+        }
+
+        .fb .pill input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .fb .pill span {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--ink-dim);
+            cursor: pointer;
+            font-size: .95rem
+        }
+
+        .fb .pill input:checked + span {
+            border-color: var(--amber);
+            color: var(--amber);
+            background: var(--amber-soft)
+        }
+
+        .fb .pill input:focus-visible + span {
+            outline: 2px solid var(--amber);
+            outline-offset: 2px
+        }
+
+        .fb input[type=text], .fb input[type=email], .fb textarea {
+            width: 100%;
+            font: inherit;
+            font-size: 1rem;
+            color: var(--ink);
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 11px 13px
+        }
+
+        .fb textarea {
+            resize: vertical;
+            min-height: 140px
+        }
+
+        .fb input:focus, .fb textarea:focus {
+            outline: none;
+            border-color: var(--amber)
+        }
+
+        .fb .honey {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px
+        }
+
+        .fb .end {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px
+        }
+
+        .fb .status {
+            color: var(--ink-dim);
+            font-size: .92rem;
+            flex: 1 1 260px
+        }
+
+        .fb .status.busy::before {
+            content: "";
+            display: inline-block;
+            width: .9em;
+            height: .9em;
+            margin-right: .6em;
+            vertical-align: -.1em;
+            border: 2px solid var(--line);
+            border-top-color: var(--amber);
+            border-radius: 50%;
+            animation: fb-spin .8s linear infinite
+        }
+
+        @keyframes fb-spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .fb .status.error {
+            color: #ff6b5a
+        }
+
+        .fb button.btn {
+            cursor: pointer
+        }
+
+        .fb button.btn:disabled {
+            opacity: .5;
+            cursor: default
+        }
+
+        .fb input[type=url] {
+            width: 100%;
+            font: inherit;
+            font-size: 1rem;
+            color: var(--ink);
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 11px 13px
+        }
+
+        .fb input[type=file] {
+            width: 100%;
+            font: inherit;
+            font-size: .92rem;
+            color: var(--ink-dim);
+            background: var(--panel-2);
+            border: 1px dashed var(--line);
+            border-radius: 6px;
+            padding: 12px
+        }
+
+        .fb input[type=file]::file-selector-button {
+            font-family: var(--disp);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            font-weight: 600;
+            margin-right: 14px;
+            padding: 7px 14px;
+            border: 1px solid var(--amber);
+            border-radius: 4px;
+            background: transparent;
+            color: var(--amber);
+            cursor: pointer
+        }
+
+        .fb-files {
+            list-style: none;
+            margin-top: 8px;
+            font-family: var(--mono);
+            font-size: .82rem;
+            color: var(--ink-dim)
+        }
+
+        .fb-files li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 4px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .fb-files li.bad {
+            color: #ff6b5a
+        }
+
+        .fb-hint {
+            font-size: .85rem;
+            color: var(--ink-faint);
+            margin-top: 6px
+        }
+
+        .fb-thanks {
+            max-width: 760px;
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--ok);
+            border-radius: 8px;
+            background: var(--panel);
+            padding: 24px
+        }
+
+        .fb-thanks:focus {
+            outline: none
+        }
+
+        .fb-thanks .lead-p {
+            margin-bottom: 14px
+        }
+
+        .fb-thanks h3 {
+            font-size: 1.3rem;
+            margin-bottom: .4em
+        }
+
+        .fb-note {
+            max-width: 760px;
+            margin-top: 22px;
+            font-size: .88rem;
+            color: var(--ink-faint)
+        }
+
+
+        .fb-page {
+            padding-top: 64px
+        }
+
+        .fb-h1 {
+            font-family: var(--disp);
+            text-transform: uppercase;
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.05;
+            margin: 6px 0 18px
+        }
+
+        .nav-links a[aria-current="page"] {
+            color: var(--amber)
+        }
+    </style>
+</head>
+<body>
+
+<header class="site">
+    <div class="wrap nav">
+        <a class="brand" href="index.html" data-lang-link aria-label="OBD-II Simulator home">OBD-II<span class="dot">·</span>SIM</a>
+        <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+            <a href="index.html#demo" data-lang-link data-i18n="nav.demo">Demo</a>
+            <a href="index.html#features" data-lang-link data-i18n="nav.features">Features</a>
+            <a href="index.html#hardware" data-lang-link data-i18n="nav.hardware">Hardware</a>
+            <a href="index.html#build" data-lang-link data-i18n="nav.build">Build it yourself</a>
+            <a href="index.html#contribute" data-lang-link data-i18n="nav.contribute">Contribute</a>
+            <a href="feedback.html" aria-current="page" data-i18n="nav.feedback">Feedback</a>
+            <a href="https://github.com/FilipRaic/obd2-simulator" rel="noopener">GitHub ↗</a>
+        </nav>
+        <div class="lang" id="langSwitch" role="group" aria-label="Language / Jezik">
+            <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+            <button type="button" data-lang="hr" aria-pressed="false" lang="hr">HR</button>
+        </div>
+    </div>
+</header>
+
+<!-- The site has no server, so FormSubmit (formsubmit.co) relays the form to
+     email. The endpoint is FormSubmit's alias of the maintainer's address, so
+     the address itself is not public. "GitHub issue" opens a pre-filled issue
+     instead and sends nothing. -->
+<main id="content">
+<section id="feedback" class="fb-page">
+    <div class="wrap">
+        <span class="eyebrow" data-i18n="fb.eyebrow">Feedback</span>
+        <h1 class="fb-h1" data-i18n="fb.h2">Tell us what you think</h1>
+        <p class="lead-p" data-i18n="fb.lead">Found a bug, have an idea, a question, or tried the simulator with your
+            own diagnostic tool? Write here. It goes straight to the developer's inbox, no account needed.</p>
+
+        <form id="fbForm" class="fb" novalidate>
+            <fieldset>
+                <legend data-i18n="fb.kind">What is it about?</legend>
+                <label class="pill"><input type="radio" name="kind" value="bug" checked><span
+                        data-i18n="fb.k.bug">Bug</span></label>
+                <label class="pill"><input type="radio" name="kind" value="idea"><span
+                        data-i18n="fb.k.idea">Idea</span></label>
+                <label class="pill"><input type="radio" name="kind" value="tool"><span
+                        data-i18n="fb.k.tool">Tool compatibility</span></label>
+                <label class="pill"><input type="radio" name="kind" value="question"><span
+                        data-i18n="fb.k.question">Question</span></label>
+                <label class="pill"><input type="radio" name="kind" value="other"><span
+                        data-i18n="fb.k.other">Other</span></label>
+            </fieldset>
+
+            <label><span class="lbl" data-i18n="fb.title">Summary</span>
+                <input type="text" name="title" maxlength="120" autocomplete="off" required
+                       placeholder="One line" data-i18n-ph="fb.title.ph">
+            </label>
+
+            <label><span class="lbl" data-i18n="fb.body">Details</span>
+                <textarea name="body" rows="6" data-i18n-ph="fb.body.ph"
+                          placeholder="What happened, what did you expect, or what would you like to see?"></textarea>
+            </label>
+
+            <label><span class="lbl" data-i18n="fb.setup">Setup <span class="opt">(optional)</span></span>
+                <input type="text" name="setup" maxlength="200" autocomplete="off" data-i18n-ph="fb.setup.ph"
+                       placeholder="For example board v0.7, an ELM327 adapter, the Torque app">
+            </label>
+
+            <div id="fbFilesField">
+                <label><span class="lbl" data-i18n="fb.files">Attachments <span class="opt">(optional, up to 3
+                    files)</span></span>
+                    <input type="file" id="fbFiles" multiple
+                           accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/csv,.txt,.csv,.log,.pdf">
+                </label>
+                <ul id="fbFileList" class="fb-files"></ul>
+                <p class="fb-hint" data-i18n="fb.files.hint">Photos, screenshots, PDFs and text logs (.txt, .csv,
+                    .log), up to 8 MB in total. Photos are shrunk and their location data is removed before
+                    sending.</p>
+            </div>
+
+            <label id="fbVideoField"><span class="lbl" data-i18n="fb.video">Video link <span class="opt">(optional)</span></span>
+                <input type="url" name="video" maxlength="300" autocomplete="off"
+                       placeholder="https://" data-i18n-ph="fb.video.ph">
+            </label>
+
+            <p id="fbGithubHint" class="fb-hint" hidden data-i18n="fb.gh.hint">On GitHub you can drag photos, videos
+                and logs straight into the issue text.</p>
+
+            <fieldset>
+                <legend data-i18n="fb.via">Send via</legend>
+                <label class="pill"><input type="radio" name="via" value="email" checked><span
+                        data-i18n="fb.via.email">Email</span></label>
+                <label class="pill"><input type="radio" name="via" value="github"><span
+                        data-i18n="fb.via.github">GitHub issue</span></label>
+            </fieldset>
+
+            <label id="fbEmailField"><span class="lbl" data-i18n="fb.email">Your email <span class="opt">(optional,
+                only if you want a reply)</span></span>
+                <input type="email" name="email" maxlength="200" autocomplete="email" placeholder="you@example.com">
+            </label>
+
+            <!-- spam trap, hidden from people -->
+            <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="end">
+                <p id="fbStatus" class="status" role="status" aria-live="polite"></p>
+                <button id="fbSend" class="btn primary" type="submit">Send</button>
+            </div>
+        </form>
+
+        <div id="fbThanks" class="fb-thanks" hidden tabindex="-1">
+            <h3 data-i18n="fb.thanks">Thank you!</h3>
+            <p id="fbThanksText" class="lead-p"></p>
+            <p><a href="#feedback" id="fbAgain" data-i18n="fb.again">Send more feedback</a></p>
+        </div>
+
+        <p class="fb-note" data-i18n="fb.note">Email is relayed by <a href="https://formsubmit.co/"
+                rel="noopener">FormSubmit</a>, because this website has no server of its own. What you write and your
+            email address, if you give one, are used only to answer you. Attachments are passed on by email and not
+            stored on any server.</p>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <span data-i18n="foot.1">OBD-II Simulator - an open-source project</span>
+        <span data-i18n="foot.2">Code and schematics under the <a
+                href="https://github.com/FilipRaic/obd2-simulator/blob/master/LICENSE" rel="noopener">MIT licence</a></span>
+    </div>
+</footer>
+
+<script>
+    (function () {
+        "use strict";
+
+        /* i18n, the same scheme as the landing page: the markup is English,
+           Croatian strings are swapped in by key. */
+        const HR = {
+            "html.lang": "hr",
+            "html.title": "OBD-II Simulator - povratne informacije",
+            "html.desc": "Prijavite grešku, predložite ideju, postavite pitanje ili pošaljite izvještaj o kompatibilnosti za OBD-II Simulator, pločicu otvorenog izvora koja simulira upravljačku jedinicu motora.",
+            "nav.aria": "Glavna navigacija",
+            "nav.demo": "Demo",
+            "nav.features": "Značajke",
+            "nav.hardware": "Hardver",
+            "nav.build": "Napravi ga sam",
+            "nav.contribute": "Doprinos",
+            "nav.feedback": "Povratne informacije",
+            "foot.1": "OBD-II Simulator - projekt otvorenog izvora",
+            "foot.2": "Kod i sheme pod <a href=\"https://github.com/FilipRaic/obd2-simulator/blob/master/LICENSE\" rel=\"noopener\">MIT licencom</a>",
+            "fb.eyebrow": "Povratne informacije",
+            "fb.h2": "Recite nam što mislite",
+            "fb.lead": "Pronašli ste grešku, imate ideju ili pitanje, ili ste simulator isprobali sa svojim dijagnostičkim alatom? Napišite ovdje. Poruka ide izravno razvojnom programeru, račun nije potreban.",
+            "fb.kind": "O čemu se radi?",
+            "fb.k.bug": "Greška",
+            "fb.k.idea": "Ideja",
+            "fb.k.tool": "Kompatibilnost alata",
+            "fb.k.question": "Pitanje",
+            "fb.k.other": "Ostalo",
+            "fb.title": "Sažetak",
+            "fb.title.ph": "Jedan redak",
+            "fb.body": "Detalji",
+            "fb.body.ph": "Što se dogodilo, što ste očekivali ili što biste htjeli vidjeti?",
+            "fb.setup": "Postav <span class=\"opt\">(neobavezno)</span>",
+            "fb.setup.ph": "Na primjer pločica v0.7, ELM327 adapter, aplikacija Torque",
+            "fb.files": "Privitci <span class=\"opt\">(neobavezno, najviše 3 datoteke)</span>",
+            "fb.files.hint": "Fotografije, snimke zaslona, PDF i tekstualni zapisi (.txt, .csv, .log), ukupno do 8 MB. Fotografije se prije slanja smanje, a podaci o lokaciji se uklone.",
+            "fb.video": "Link na video <span class=\"opt\">(neobavezno)</span>",
+            "fb.video.ph": "https://",
+            "fb.gh.hint": "Na GitHubu fotografije, video i zapise možete povući izravno u tekst issuea.",
+            "fb.err.count": "Najviše 3 datoteke.",
+            "fb.err.type": "Vrsta datoteke nije podržana: {0}",
+            "fb.err.size": "Privitci su zajedno preveliki ({0}). Najviše je 8 MB.",
+            "fb.err.image": "Slika se ne može otvoriti: {0}. Spremite je kao JPEG ili PNG.",
+            "fb.err.video": "Link na video ne izgleda ispravno.",
+            "fb.preparing": "Pripremam privitke",
+            "fb.via": "Pošalji kao",
+            "fb.via.email": "E-pošta",
+            "fb.via.github": "GitHub issue",
+            "fb.email": "Vaša e-pošta <span class=\"opt\">(neobavezno, samo ako želite odgovor)</span>",
+            "fb.thanks": "Hvala!",
+            "fb.again": "Pošalji još",
+            "fb.note": "E-poštu prosljeđuje <a href=\"https://formsubmit.co/\" rel=\"noopener\">FormSubmit</a>, jer ova stranica nema vlastiti poslužitelj. Ono što napišete i vaša adresa e-pošte, ako je navedete, koriste se samo za odgovor. Privitci se prosljeđuju e-poštom i ne spremaju se ni na jednom poslužitelju.",
+            "fb.msg.email": "Poruka ide izravno u sandučić razvojnog programera. Račun nije potreban.",
+            "fb.msg.github": "Otvara unaprijed ispunjen javni issue na GitHubu. Potreban je GitHub račun.",
+            "fb.btn.email": "Pošalji",
+            "fb.btn.github": "Nastavi na GitHubu",
+            "fb.err.title": "Napišite sažetak u jednom retku.",
+            "fb.err.email": "Adresa e-pošte ne izgleda ispravno. Ispravite je ili ostavite polje prazno.",
+            "fb.sending": "Šaljem. FormSubmitu ponekad treba i do minute, ostavite stranicu otvorenom.",
+            "fb.timeout": "odgovor nije stigao ni nakon dvije minute",
+            "fb.sent": "Vaša poruka je poslana.",
+            "fb.sentGithub": "Dovršite issue na GitHubu, u kartici koja se upravo otvorila.",
+            "fb.fail": "Slanje nije uspjelo ({0}). Pokušajte ponovno ili odaberite GitHub issue.",
+
+        };
+
+        const EN_META = {
+            "html.lang": "en",
+            "html.title": "OBD-II Simulator - feedback",
+            "html.desc": "Report a bug, suggest an idea, ask a question or send a compatibility report for the OBD-II Simulator, an open-source ECU simulator board.",
+            "nav.aria": "Main navigation",
+            "fb.msg.email": "Sent straight to the developer's inbox. No account needed.",
+            "fb.msg.github": "Opens a pre-filled public issue on GitHub. You need a GitHub account.",
+            "fb.btn.email": "Send",
+            "fb.btn.github": "Continue on GitHub",
+            "fb.err.title": "Please write a one line summary.",
+            "fb.err.email": "That email address doesn't look right. Fix it or leave it empty.",
+            "fb.sending": "Sending. FormSubmit sometimes needs up to a minute, please keep this page open.",
+            "fb.timeout": "no answer after two minutes",
+            "fb.sent": "Your feedback was sent.",
+            "fb.sentGithub": "Finish the issue on GitHub, in the tab that just opened.",
+            "fb.fail": "Couldn't send it ({0}). Please try again, or choose GitHub issue above.",
+            "fb.err.count": "Three files at most.",
+            "fb.err.type": "This kind of file isn't supported: {0}",
+            "fb.err.size": "The attachments are too large together ({0}). The limit is 8 MB.",
+            "fb.err.image": "Couldn't open the image {0}. Save it as JPEG or PNG.",
+            "fb.err.video": "The video link doesn't look right.",
+            "fb.preparing": "Preparing the attachments"
+        };
+
+        const EN = {};
+        const nodes = document.querySelectorAll("[data-i18n]");
+        nodes.forEach(el => {
+            EN[el.getAttribute("data-i18n")] = el.innerHTML;
+        });
+        const phNodes = document.querySelectorAll("[data-i18n-ph]");
+        phNodes.forEach(el => {
+            EN[el.getAttribute("data-i18n-ph")] = el.getAttribute("placeholder");
+        });
+        Object.keys(EN_META).forEach(k => {
+            EN[k] = EN_META[k];
+        });
+
+        let lang = "en";
+        const dict = k => (lang === "hr" ? (HR[k] !== undefined ? HR[k] : EN[k]) : EN[k]);
+        const metaDesc = document.querySelector('meta[name="description"]'),
+            mainNav = document.getElementById("mainNav");
+
+        function applyLang(next) {
+            lang = (next === "hr") ? "hr" : "en";
+            nodes.forEach(el => {
+                const v = dict(el.getAttribute("data-i18n"));
+                if (v !== undefined) el.innerHTML = v;
+            });
+            phNodes.forEach(el => {
+                const v = dict(el.getAttribute("data-i18n-ph"));
+                if (v !== undefined) el.setAttribute("placeholder", v);
+            });
+            document.documentElement.setAttribute("lang", dict("html.lang"));
+            document.title = dict("html.title");
+            if (metaDesc) metaDesc.setAttribute("content", dict("html.desc"));
+            if (mainNav) mainNav.setAttribute("aria-label", dict("nav.aria"));
+            document.querySelectorAll("#langSwitch button").forEach(b => {
+                b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+            });
+            /* Links back to the landing page carry the choice in the address. */
+            document.querySelectorAll("a[data-lang-link]").forEach(a => {
+                const [path, hash] = a.getAttribute("href").split("#");
+                const base = path.split("?")[0];
+                a.setAttribute("href", (lang === "hr" ? base + "?lang=hr" : base) + (hash ? "#" + hash : ""));
+            });
+            fbShowVia();
+        }
+
+        document.querySelectorAll("#langSwitch button").forEach(b => {
+            b.addEventListener("click", () => applyLang(b.getAttribute("data-lang")));
+        });
+
+        /* ============================================================
+           Feedback form: email through FormSubmit, or a pre-filled
+           GitHub issue. Same pattern as the form on the PinList site.
+           ============================================================ */
+        const FB_ENDPOINT = "https://formsubmit.co/ajax/c1b44d8c0e8e8c7d5eb802ea9cf41123";
+        /* FormSubmit's AJAX endpoint drops file fields (checked 2.12.2026.:
+           the email arrived without the attachment), so a message with
+           attachments goes to the plain endpoint as an ordinary form post.
+           FormSubmit then sends the browser back here with ?sent=1. */
+        const FB_FORM = "https://formsubmit.co/c1b44d8c0e8e8c7d5eb802ea9cf41123";
+        const FB_REPO = "https://github.com/FilipRaic/obd2-simulator";
+        const FB_KINDS = {
+            bug: {prefix: "Bug", label: "bug"},
+            idea: {prefix: "Idea", label: "enhancement"},
+            tool: {prefix: "Tool compatibility", label: "compatibility"},
+            question: {prefix: "Question", label: "question"},
+            other: {prefix: "Feedback", label: ""}
+        };
+        const fbForm = document.getElementById("fbForm"),
+            fbStatus = document.getElementById("fbStatus"),
+            fbSend = document.getElementById("fbSend"),
+            fbThanks = document.getElementById("fbThanks"),
+            fb = fbForm.elements;
+        const fbVia = () => fb.via.value;
+
+        function fbSetStatus(text, error, busy) {
+            fbStatus.textContent = text;
+            fbStatus.classList.toggle("error", !!error);
+            fbStatus.classList.toggle("busy", !!busy);
+        }
+
+        function fbShowVia() {
+            const v = fbVia();
+            fbSetStatus(dict("fb.msg." + v));
+            fbSend.textContent = dict("fb.btn." + v);
+            document.getElementById("fbEmailField").hidden = v !== "email";
+            document.getElementById("fbFilesField").hidden = v !== "email";
+            document.getElementById("fbVideoField").hidden = v !== "email";
+            document.getElementById("fbGithubHint").hidden = v !== "github";
+        }
+
+        /* Attachments, email only. Photos are redrawn on a canvas, which
+           shrinks them and drops their EXIF data (GPS position included).
+           Everything else goes as it is, within the type and size limits. */
+        const FB_MAX_FILES = 3, FB_MAX_BYTES = 8 * 1024 * 1024, FB_MAX_SIDE = 1600;
+        const FB_IMAGE = /^image\/(jpeg|png|webp)$/;
+        const FB_OTHER = /\.(pdf|txt|csv|log)$/i;
+        const fbFiles = document.getElementById("fbFiles"),
+            fbFileList = document.getElementById("fbFileList");
+        const fbSize = n => n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + " KB"
+            : (n / 1024 / 1024).toFixed(1) + " MB";
+
+        function fbListFiles() {
+            fbFileList.innerHTML = "";
+            Array.from(fbFiles.files).forEach(f => {
+                const li = document.createElement("li");
+                const ok = FB_IMAGE.test(f.type) || FB_OTHER.test(f.name);
+                li.className = ok ? "" : "bad";
+                const name = document.createElement("span");
+                name.textContent = f.name;
+                const size = document.createElement("span");
+                size.textContent = fbSize(f.size);
+                li.append(name, size);
+                fbFileList.appendChild(li);
+            });
+        }
+
+        function fbShrink(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    const k = Math.min(1, FB_MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+                    const c = document.createElement("canvas");
+                    c.width = Math.round(img.naturalWidth * k);
+                    c.height = Math.round(img.naturalHeight * k);
+                    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+                    URL.revokeObjectURL(url);
+                    /* PNG stays PNG, so screenshots keep sharp text. */
+                    const png = file.type === "image/png";
+                    c.toBlob(b => b ? resolve(new File([b],
+                            file.name.replace(/\.[^.]+$/, "") + (png ? ".png" : ".jpg"),
+                            {type: png ? "image/png" : "image/jpeg"})) : reject(new Error(file.name)),
+                        png ? "image/png" : "image/jpeg", .85);
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    reject(new Error(file.name));
+                };
+                img.src = url;
+            });
+        }
+
+        /* Returns the files ready to send, or throws with a message to show. */
+        async function fbPrepare() {
+            const files = Array.from(fbFiles.files);
+            if (files.length > FB_MAX_FILES) throw new Error(dict("fb.err.count"));
+            const out = [];
+            for (const f of files) {
+                if (FB_IMAGE.test(f.type)) {
+                    try {
+                        out.push(await fbShrink(f));
+                    } catch (e) {
+                        throw new Error(dict("fb.err.image").replace("{0}", f.name));
+                    }
+                } else if (FB_OTHER.test(f.name)) {
+                    out.push(f);
+                } else {
+                    throw new Error(dict("fb.err.type").replace("{0}", f.name));
+                }
+            }
+            const total = out.reduce((n, f) => n + f.size, 0);
+            if (total > FB_MAX_BYTES) throw new Error(dict("fb.err.size").replace("{0}", fbSize(total)));
+            return out;
+        }
+
+        fbFiles.addEventListener("change", () => {
+            fbListFiles();
+            fbShowVia();
+        });
+
+        function fbCompose() {
+            const k = FB_KINDS[fb.kind.value] || FB_KINDS.other;
+            const lines = [fb.body.value.trim() || "(No details given)"];
+            const setup = fb.setup.value.trim();
+            if (setup) lines.push("", "---", "Setup: " + setup);
+            return {title: k.prefix + ": " + fb.title.value.trim(), body: lines.join("\n"), label: k.label};
+        }
+
+        function fbDone(text) {
+            fbForm.hidden = true;
+            document.getElementById("fbThanksText").textContent = text;
+            fbThanks.hidden = false;
+            fbThanks.focus();
+        }
+
+        fb.via.forEach(r => r.addEventListener("change", fbShowVia));
+        document.getElementById("fbAgain").addEventListener("click", () => {
+            fbForm.reset();
+            fbFileList.innerHTML = "";
+            if (location.search.includes("sent=1"))
+                history.replaceState(null, "", location.pathname + (lang === "hr" ? "?lang=hr" : ""));
+            fbForm.hidden = false;
+            fbThanks.hidden = true;
+            fbSend.disabled = false;
+            fbShowVia();
+        });
+
+        fbForm.addEventListener("submit", async e => {
+            e.preventDefault();
+            if (!fb.title.value.trim()) {
+                fbSetStatus(dict("fb.err.title"), true);
+                fb.title.focus();
+                return;
+            }
+            if (fbVia() === "email" && fb.email.value.trim() && !fb.email.checkValidity()) {
+                fbSetStatus(dict("fb.err.email"), true);
+                fb.email.focus();
+                return;
+            }
+            if (fbVia() === "email" && fb.video.value.trim() && !fb.video.checkValidity()) {
+                fbSetStatus(dict("fb.err.video"), true);
+                fb.video.focus();
+                return;
+            }
+            const m = fbCompose();
+            if (fbVia() === "github") {
+                const q = new URLSearchParams({title: m.title, body: m.body});
+                if (m.label) q.set("labels", m.label);
+                window.open(FB_REPO + "/issues/new?" + q, "_blank", "noopener");
+                fbDone(dict("fb.sentGithub"));
+                return;
+            }
+            fbSend.disabled = true;
+            let files;
+            try {
+                if (fbFiles.files.length) fbSetStatus(dict("fb.preparing"), false, true);
+                files = await fbPrepare();
+            } catch (err) {
+                fbSend.disabled = false;
+                fbSetStatus(err.message, true);
+                fbFiles.focus();
+                return;
+            }
+            fbSetStatus(dict("fb.sending"), false, true);
+            /* Multipart, so the attachments travel with the fields. */
+            const body = new FormData();
+            const put = (k, v) => {
+                if (v) body.append(k, v);
+            };
+            put("_subject", "OBD-II Simulator: " + m.title);
+            put("_template", "box");
+            body.append("_honey", fb._honey.value);
+            put("email", fb.email.value.trim()); /* FormSubmit uses it as Reply-To */
+            put("type", fb.kind.value);
+            put("summary", fb.title.value.trim());
+            put("setup", fb.setup.value.trim());
+            put("video", fb.video.value.trim());
+            put("message", m.body);
+            put("language", lang);
+            if (files.length) {
+                try {
+                    fbPostWithFiles(body, files);
+                } catch (err) {
+                    fbSend.disabled = false;
+                    fbSetStatus(dict("fb.fail").replace("{0}", err.message || "browser"), true);
+                }
+                return;
+            }
+            try {
+                /* FormSubmit answers only after it has sent the email, which
+                   can take a minute. Give up after two. */
+                const ctl = new AbortController();
+                const timer = setTimeout(() => ctl.abort(), 120000);
+                let res;
+                try {
+                    res = await fetch(FB_ENDPOINT, {
+                        method: "POST",
+                        headers: {Accept: "application/json"},
+                        body,
+                        signal: ctl.signal
+                    });
+                } catch (e) {
+                    throw ctl.signal.aborted ? new Error(dict("fb.timeout")) : e;
+                } finally {
+                    clearTimeout(timer);
+                }
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.statusText);
+                fbDone(dict("fb.sent"));
+            } catch (err) {
+                fbSend.disabled = false;
+                fbSetStatus(dict("fb.fail").replace("{0}", err.message || "network error"), true);
+            }
+        });
+
+        /* An ordinary form post carries the fields and the prepared files.
+           The files go in through DataTransfer, because a file input cannot
+           be given a File any other way. */
+        function fbPostWithFiles(fields, files) {
+            const form = document.createElement("form");
+            form.method = "POST";
+            form.action = FB_FORM;
+            form.enctype = "multipart/form-data";
+            form.hidden = true;
+            const back = new URL(location.href);
+            back.search = "?sent=1" + (lang === "hr" ? "&lang=hr" : "");
+            back.hash = "";
+            fields.set("_next", back.href);
+            fields.set("_captcha", "false");
+            fields.forEach((v, k) => {
+                const i = document.createElement("input");
+                i.type = "hidden";
+                i.name = k;
+                i.value = v;
+                form.appendChild(i);
+            });
+            files.forEach((f, n) => {
+                const dt = new DataTransfer();
+                dt.items.add(f);
+                const i = document.createElement("input");
+                i.type = "file";
+                i.name = "attachment" + (n + 1);
+                i.files = dt.files;
+                form.appendChild(i);
+            });
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        /* English unless the link that opened the page asked for Croatian. */
+        const fbQuery = new URLSearchParams(location.search);
+        applyLang(fbQuery.get("lang") === "hr" ? "hr" : "en");
+        /* Back from FormSubmit after a message with attachments. */
+        if (fbQuery.get("sent") === "1") fbDone(dict("fb.sent"));
+    })();
+</script>
+</body>
+</html>

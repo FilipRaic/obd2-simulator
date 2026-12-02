@@ -1,0 +1,46 @@
+# Copies wiki/ to the repository wiki, which GitHub keeps in a separate git
+# repository (<repo>.wiki.git) that pull requests cannot reach.
+#
+# Runs when a change under wiki/ reaches master, or by hand from the Actions tab.
+# The wiki ends up as an exact copy of the folder: pages deleted here are deleted
+# there too, so the wiki is never edited in the browser.
+name: wiki
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "wiki/**"
+      - ".github/workflows/wiki.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy wiki/ to the repository wiki
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${REPO}.wiki.git" published
+          rsync -a --delete --exclude .git wiki/ published/
+          cd published
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The wiki already matches wiki/."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Sync from wiki/ at ${SHA::7}"
+          git push -q origin HEAD

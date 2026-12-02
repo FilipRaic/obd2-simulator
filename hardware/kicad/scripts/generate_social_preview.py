@@ -6,9 +6,8 @@ a CAN frame in monospace.
 
     python generate_social_preview.py
 
-Writes social-preview.png into the Website folder next to the landing page,
-<repo>/../Website and GitHub/Website, or into OBD2_WEB_DIR/Website when that
-variable is set. Needs Pillow and the Windows fonts Bahnschrift and Consolas.
+Writes social-preview.png into web/, next to the landing page, or into
+OBD2_WEB_DIR when that variable is set. Needs Pillow and the Windows fonts Bahnschrift and Consolas.
 """
 
 import os
@@ -66,8 +65,8 @@ def main():
     d.text((W - 100, 120), "MIT licence", font=font("bahnschrift.ttf", 30), fill=AMBER, anchor="ra")
 
     web = os.environ.get("OBD2_WEB_DIR")
-    root = Path(web) if web else Path(__file__).resolve().parents[3] / ".." / "Website and GitHub"
-    out = root.resolve() / "Website" / "social-preview.png"
+    root = Path(web) if web else Path(__file__).resolve().parents[3] / "web"
+    out = root.resolve() / "social-preview.png"
     img.save(out, optimize=True)
     print(out)
 
