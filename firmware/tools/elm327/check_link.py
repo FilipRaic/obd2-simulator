@@ -19,6 +19,11 @@ def main():
         print("adapter   %s" % version)
         print("protocol  %s" % protocol)
         print("0100      %s   (%.0f ms)" % (mask, ms))
+        print()
+        print("tool identity")
+        for name, answer in elm327.identify(elm).items():
+            print("  %-5s %s" % (name, answer.replace("\n", " | ")))
+        print()
         data = elm327.payload(mask)
         if len(data) >= 6 and data[0] == 0x41:
             got = int.from_bytes(bytes(data[2:6]), "big")

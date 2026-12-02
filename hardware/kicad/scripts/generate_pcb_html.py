@@ -180,6 +180,19 @@ page = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OBD-II Simulator PCB v0.7</title>
+<meta name="description" content="Interactive view of the OBD-II Simulator board, revision v0.7: both copper layers, components and nets of the two-layer ESP32-S3 and MCP2515 design.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://filipraic.github.io/obd2-simulator/OBD2-board-v0.7/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OBD-II Simulator">
+<meta property="og:url" content="https://filipraic.github.io/obd2-simulator/OBD2-board-v0.7/">
+<meta property="og:title" content="OBD-II Simulator PCB v0.7">
+<meta property="og:description" content="Interactive view of the OBD-II Simulator board, revision v0.7: both copper layers, components and nets of the two-layer ESP32-S3 and MCP2515 design.">
+<meta property="og:image" content="https://filipraic.github.io/obd2-simulator/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="OBD-II Simulator, an open-source ECU simulator board">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0c0f0d;min-height:100vh;display:flex;flex-direction:column;align-items:center;

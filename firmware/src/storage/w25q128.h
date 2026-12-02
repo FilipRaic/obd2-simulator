@@ -28,6 +28,17 @@ public:
     // Erase the 4 KB sector containing addr.
     void erase_sector(uint32_t addr);
 
+    // One raw transaction under the bus lock: chip select low, ntx bytes out,
+    // nrx bytes in, chip select high. For the diagnostic console only, which
+    // has to reach registers this driver never touches (see
+    // flash_fs::chip_selftest).
+    void raw(const uint8_t* tx, size_t ntx, uint8_t* rx, size_t nrx);
+
+    // SPI clock of every transaction above, 20 MHz unless the diagnostic
+    // console changes it for a test.
+    static void     set_clock(uint32_t hz);
+    static uint32_t clock();
+
 private:
     void command(uint8_t cmd);
     void writeEnable();

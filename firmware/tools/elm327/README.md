@@ -6,19 +6,25 @@ actually executed on the assembled v0.7 board on 22.08.2026.
 
 Nothing here is part of the firmware, and nothing here talks to the board
 directly. The only link is the OBD-II connector: the PC drives the adapter, the
-adapter drives the CAN bus, the simulator answers. That matters, because the
-board's own USB path does not work on the first assembled unit, so no counter
-inside the firmware can be read out and no instrumented build can be flashed.
-Everything below therefore measures the device the way a workshop would.
+adapter drives the CAN bus, the simulator answers. Everything below therefore
+measures the device the way a workshop would.
+
+The one exception is `latency_stats.py`, which can also read the dump of the
+firmware's own latency probe. That dump comes over the UART header J6 from the
+`custom-board-latency` build, see [`../README.md`](../README.md).
 
 ## Requirements
 
 - An ELM327 adapter, USB or Bluetooth. A Bluetooth one pairs as an **outgoing**
   COM port. Windows creates two ports per pairing, incoming and outgoing, and
   only the outgoing one reaches the adapter.
-- `pyserial`. Nothing else.
+- `pyserial`. `matplotlib` only for the figures `latency_stats.py --png` draws.
 - The adapter powers itself from pin 16 of the connector, so the board has to be
   running before the adapter can even be paired.
+
+A wired adapter that does not answer at the default 38400 baud, typically one
+with a genuine STN chip at 115200, is selected with an environment variable:
+`set ELM327_BAUD=115200` in cmd, `$env:ELM327_BAUD = "115200"` in PowerShell.
 
 Every script takes the port as its first argument and falls back to `COM5`:
 
@@ -48,12 +54,16 @@ python check_link.py COM7
 | `read_dtcs.py` | MIL state, confirmed list, pending list. Run it after each step while walking a code up and down on the device | T-04 |
 | `clear_dtcs.py` | Mode 0x04, then proof the bank is empty and the MIL is off. Also shows silence versus negative response | T-06 |
 | `freeze_frame.py` | Live values against the frozen snapshot | T-09 |
-| `soak_test.py` | Eight parameters in a loop for half an hour, counting lost responses and dropped links. Writes `soak_test.txt` | T-03 |
+| `soak_test.py` | Eight parameters in a loop, half an hour by default, `--hours 24` for a day. Counts lost responses, device resets and adapter gaps separately, and watches the run time counter reach its ceiling. Writes `soak_test.txt` and `soak_test.csv` | T-03 |
+| `scenario_test.py` | Idle, acceleration, fault, MIL, freeze frame, clearing: logs the moment each stage becomes visible on the bus. Two stages need a hand on the device and the script says when. Writes `scenario_test.txt` | - |
+| `latency_run.py` | The same request N times, each timed from the PC, to a CSV. Also the traffic source for the firmware's latency probe | - |
+| `latency_stats.py` | Mean, median, standard deviation, minimum, maximum, 95th and 99th percentile, with a histogram and a cumulative plot. Reads the CSV above or the probe's dump. No hardware | - |
 | `reconnect_test.py` | Watches the link fall and return while the tool is unplugged and plugged back in. Writes `reconnect_test.txt` | T-10 |
 | `response_time.py` | Upper bound on the response time by tightening the adapter's own timeout. Writes `response_time.txt` | NZ-5 |
 | `throughput.py` | Requests per second, bounded by the adapter rather than the device | - |
 | `bus_traffic.py` | Keeps the bus busy while something else is being measured | T-11 and any bench measurement |
 | `profile_check.py` | Proves the Manual profile freezes the values | - |
+| `selftest.py` | Checks the decoders and every pure function above against recorded responses. No hardware | - |
 
 ## Order that works
 
@@ -73,6 +83,38 @@ python reconnect_test.py        # T-10
 `freeze_frame.py`, because a freeze frame is captured only on the **first**
 confirmation while no valid frame exists. Nothing is written to flash, so a
 reset restores the factory scenario.
+
+## The longer runs
+
+```
+python soak_test.py COM7 --hours 24
+python scenario_test.py COM7
+python latency_run.py COM7 --count 10000 --csv latency_pc.csv
+python latency_stats.py latency_pc.csv --unit ms --png latency_pc
+```
+
+**`soak_test.py`** tells three failures apart, because only two of them are
+the simulator's. A *lost* response is a request the simulator did not answer
+while the adapter was demonstrably alive. A *reset* is the run time counter
+going backwards. An *adapter gap* is the adapter or the serial port going
+away, after which the script reconnects and carries on. The result is `pass`
+when there are no lost responses and no resets.
+
+The run time counter, PID 0x1F, stops at 65535 s, which is 18 h 12 min 15 s
+after power-up, and holds that value. That is the behaviour the standard asks
+for. Power-cycle the board right before a 24 hour run and the script will
+report the plateau at the moment it predicted.
+
+Before a long run, stop the PC from sleeping and turn off USB selective
+suspend, otherwise the port disappears the first time the machine idles.
+
+**`scenario_test.py`** clears the fault memory first, because the device boots
+into a scenario that already has three confirmed codes. Confirm the fault
+while the speed is still rising, in the first thirty seconds of the drive
+cycle, so that the frozen speed visibly differs from the live one.
+
+**`latency_run.py`** measures the time a tool waits. That is a property of the
+adapter. The device's own figure comes from the latency probe.
 
 ## Two things worth knowing before reading the numbers
 

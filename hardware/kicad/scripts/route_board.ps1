@@ -2,7 +2,7 @@
 # ses_import -> DRC. Keeps the best result (best.kicad_pcb -> board).
 # Derived from the script location, so the chain runs from any clone.
 $hw   = (Resolve-Path "$PSScriptRoot\..").Path
-$work = Join-Path $env:TEMP "claude\obd2-fr"
+$work = Join-Path $env:TEMP "obd2-fr"
 $k    = "$env:LOCALAPPDATA\Programs\KiCad\10.0\bin"
 $java = "C:\Program Files\Eclipse Adoptium\jdk-25.0.4.7-hotspot\bin\java.exe"
 $env:KICAD_SHARE = "$env:LOCALAPPDATA\Programs\KiCad\10.0\share\kicad"

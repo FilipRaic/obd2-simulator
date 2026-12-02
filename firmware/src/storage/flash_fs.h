@@ -4,6 +4,9 @@
 // /flash. No wear levelling - scenario writes are rare (documented
 // trade-off in the design spec). Formatted automatically on first use.
 #pragma once
+#include <cstdint>
+
+class Print;
 
 namespace flash_fs {
 
@@ -38,5 +41,26 @@ const Report& last_report();
 // every time RESET takes the USB device down with it, and this line is written
 // exactly once, at boot. Added 22.08.2026.
 const char* mount_summary();
+
+// Lay down a fresh volume and mount it, whatever is on the chip now. This is
+// the one path that erases a volume mount() would have left alone, so it is
+// reachable only from the diagnostic console and never runs on its own.
+// Returns the result of the final mount.
+bool reformat();
+
+// Hex dump of `count` 512-byte sectors starting at `first`, through the same
+// block layer the filesystem reads with. For recording what is on the chip
+// before changing it.
+void dump_sectors(Print& out, uint32_t first, uint8_t count);
+
+// Talks to the flash chip directly, below the block layer, to find out why a
+// write does not stay written. Prints the status and configuration registers,
+// whether WRITE ENABLE latches and the block locks, then runs four writes in
+// the LAST four 4 KB sectors of the chip: 16 bytes, one page of 0xa5, one
+// page of 0x00 and a whole sector of 0x00. Each is erased first, read back and
+// counted. The 4 KB write is repeated at 8, 2 and 1 MHz and at full clock
+// with the weakest pad drive on SCK and MOSI. Destroys whatever is in those
+// four sectors.
+void chip_selftest(Print& out);
 
 } // namespace flash_fs

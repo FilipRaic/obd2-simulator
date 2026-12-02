@@ -32,7 +32,9 @@ Two failure modes worth knowing, because neither says what is wrong:
 | env | Target | Notes |
 |-----|--------|-------|
 | `custom-board` | ESP32-S3-WROOM-1, both on the breadboard adapter and on the dedicated PCB | pins in `include/pins_custom_s3.h`. Flashes over USB-C through the chip's own USB-Serial-JTAG |
-| `custom-board-bringup` | the same board, flashed over the UART header J6 | identical firmware, different upload path. Used when the USB-C path is unavailable or when the panic text has to be read, see [`tools/README.md`](tools/README.md) |
+| `custom-board-bringup` | the same board, console on USB-C | diagnostics printed through the chip's USB-Serial-JTAG. Only useful on a board whose USB-C data path works |
+| `custom-board-uart` | the same board, console on the UART header J6 | the same diagnostics on UART0, plus a small console that can dump and reformat the flash volume and run a self-test of the flash chip. The one to use when a USB-serial converter on J6 is the only link, see [`tools/README.md`](tools/README.md) |
+| `custom-board-latency` | the same board, release configuration plus a probe | timestamps every request and response inside the firmware and dumps the intervals over J6. For measuring, not for shipping |
 | `native` | Development host | runs `../tests/test_simulator.cpp`, no hardware |
 
 ```sh
