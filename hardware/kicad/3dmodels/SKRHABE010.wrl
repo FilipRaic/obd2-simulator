@@ -1,7 +1,7 @@
 #VRML V2.0 utf8
-# Alps SKRHABE010, 5-smjerni prekidac
-# Pojednostavljeni model za prikaz. VRML jedinica je 0,1 inca = 2,54 mm.
-# Valjci su izvedeni kao 24-strana tijela, jer KiCadov citac ne crta Cylinder.
+# Alps SKRHABE010, 5-way switch
+# Simplified display model. The VRML unit is 0.1 inch = 2.54 mm.
+# Cylinders are built as 24-sided solids, because KiCad's reader does not draw Cylinder.
 
 Transform {
   translation 0.0000 0.0000 0.7087

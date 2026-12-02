@@ -11068,7 +11068,7 @@
 		(layer "F.Cu")
 		(uuid "3a55ecef-b61c-4448-87b2-38c86a7604bd")
 		(at 82 27)
-		(descr "MINITOOLS SEP-A-OBD-D2 (TME A-OBD-D), zenski J1962 OBD-II konektor, montaza licem prema gore, ravni lemni pinovi. Dimenzije iz Minitools kataloga v1.3 str. 18: tijelo 43.3 x 20.7 mm, dubina 17.7 mm. Raster pinova izmjeren iz crteza: korak 4.0 mm, razmak redova 8.6 mm, rupe za vijke +-16.0 mm. PROVJERITI-PRIJE-IZRADE: usporediti korak s isporucenim konektorom pomicnim mjerilom.")
+		(descr "MINITOOLS SEP-A-OBD-D2 (TME A-OBD-D), female J1962 OBD-II connector, mounted face up, straight solder pins. Dimensions from the Minitools catalogue v1.3, p. 18: body 43.3 x 20.7 mm, depth 17.7 mm. Pin grid measured from the drawing: pitch 4.0 mm, row spacing 8.6 mm, screw holes +-16.0 mm. CHECK-BEFORE-FABRICATION: compare the pitch with the delivered connector using calipers.")
 		(tags "OBD-II J1962 female connector")
 		(property "Reference" "J2"
 			(at -23.5 0.5 0)
