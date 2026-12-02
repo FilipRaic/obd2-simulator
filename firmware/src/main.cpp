@@ -20,6 +20,9 @@
 #if defined(BRINGUP_DIAG) || defined(LATENCY_PROBE)
 #include "storage/flash_fs.h"
 #endif
+#if defined(BRINGUP_DIAG)
+#include "storage/flash_bus_test.h"
+#endif
 #include "storage/usb_msc_device.h"
 #include "can/can_task.h"
 #include "ui/ui_task.h"
@@ -44,6 +47,14 @@ void setup() {
 
     hal::spi_bus_init();
 
+#if defined(BRINGUP_DIAG)
+    // The flash write test on a bus nobody else has used yet: no display, no
+    // CAN task. Compared with the same test from the console later, it tells
+    // whether the failure needs the other users of the bus.
+    flash_bus_test::print_spi_regs(Serial, "after begin");
+    flash_bus_test::run(Serial, true);
+#endif
+
 #if defined(BOARD_HAS_USB)
     if (usb_msc::boot_requested())
         usb_msc::run();                 // never returns (reboots)
@@ -55,6 +66,9 @@ void setup() {
 
     // Display first, while the SPI bus still has no other user.
     ui_display_init();
+#if defined(BRINGUP_DIAG)
+    flash_bus_test::print_spi_regs(Serial, "after tft");
+#endif
 #if defined(BRINGUP_NO_CAN)
     // The other half of the bisection, see BRINGUP_NO_UI below. With the CAN
     // task left out, a UI that then reaches its main loop puts the fault in
@@ -93,10 +107,29 @@ void setup() {
 //        seconds, so a stray character on the line cannot erase anything.
 //   WW   flash chip self-test: registers, WRITE ENABLE, then erase, program
 //        and read back the last four 4 KB sectors. Same two-key guard as FF.
+//   TT   flash bus test, diagnostic build only: the same kind of write with
+//        the chip select and clock edges counted in hardware, see
+//        storage/flash_bus_test.h. Same two-key guard.
 // Anything else, line endings included, is ignored.
 static void storage_key(int c) {
     static uint32_t armed_at = 0;
     static uint32_t w_armed_at = 0;
+#if defined(BRINGUP_DIAG)
+    static uint32_t t_armed_at = 0;
+    if (c == 'T') {
+        if (t_armed_at != 0 && millis() - t_armed_at < 5000) {
+            t_armed_at = 0;
+            storage::FsGuard guard;
+            flash_bus_test::run(Serial, false);
+        } else {
+            t_armed_at = millis() | 1;
+            Serial.println("[bus] send T once more within 5 s to erase and "
+                           "program the last flash sector");
+        }
+        Serial.flush();
+        return;
+    }
+#endif
     if (c == 'W') {
         if (w_armed_at != 0 && millis() - w_armed_at < 5000) {
             w_armed_at = 0;
