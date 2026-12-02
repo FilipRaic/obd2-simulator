@@ -4,7 +4,7 @@
 // each axis is read as one ADC level ladder on the old JOY_X/JOY_Y nets -
 // idle ~3,3 V, one direction grounds the net through 10 k (~1,96 V), the
 // opposite direction grounds it directly (0 V). Centre push and CONFIRM =
-// The control model (v0.8):
+// The control model:
 //   joystick axes      -> Up/Down/Left/Right, navigation only
 //   joystick centre    -> Select: enter a submenu, or start editing a value
 //   encoder rotation   -> DialStep: change the value being edited
@@ -12,7 +12,7 @@
 //   SW1 CONFIRM        -> Ok: commit and store the edited value
 //   SW2 CLEAR          -> Clear: discard the edit or the entry
 //   SW3 RETURN         -> Back: leave the submenu
-// Since board v0.8 the value dial is an
+// The value dial is an
 // EN11 incremental encoder instead of a potentiometer, so it emits RELATIVE
 // steps (InputKind::DialStep) rather than an absolute position: an encoder
 // turns endlessly and has no position to report. Everything is normalized into

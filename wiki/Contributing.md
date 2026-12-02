@@ -48,7 +48,7 @@ Thank you for your interest in contributing. The project is open source and cont
 - With every schematic change, check the rules written down in `/hardware/README.md` and in `/hardware/kicad/PRE-FABRICATION-CHECKLIST.md`. Two of them were learned the hard way:
   - peripheral interrupt pins (for example CAN INT) **must not be shared** with other signals (in earlier revisions that fault was caused by the interrupt of the touch controller, removed in v0.4),
   - analogue inputs (the axes of switch SW6) have to stay on the ADC1 converter channels (GPIO1-GPIO10), encoder ENC1 is digital and uses GPIO1, GPIO38 and GPIO39, the strapping pins (3, 45, 46) and the flash/PSRAM range (GPIO26-37) are avoided, and GPIO0 carries only the BOOT service button (SW4) in its standard role.
-- Mark new board revisions incrementally (v0.7 → v0.8) and document the changes in the revision changelog.
+- v0.7 is the final revision of this board. A board derived from it should carry its own revision number and document what it changes.
 
 ## Wish list (roadmap)
 

@@ -7,7 +7,7 @@
 // 12-bit ADC geometry (still used by the SKRHABE010 axis ladder)
 static constexpr int ADC_MAX = 4095;
 
-// ── Incremental encoder ENC1 (EN11-HSB1AQ20, board v0.8) ────────────────────
+// ── Incremental encoder ENC1 (EN11-HSB1AQ20) ────────────────────────────────
 // The RK12L12 potentiometer was an ABSOLUTE dial: its shaft position was the
 // value. An encoder cannot do that - it turns endlessly and only reports
 // "one detent clockwise" or "one detent anticlockwise". The dial is therefore
@@ -136,7 +136,7 @@ void InputReader::begin() {
     // joystick centre and committing is SW1 CONFIRM. Leaving it unconfigured
     // also means it cannot emit anything by accident.
     //
-    // Board v0.9b fits R34, R40, C33 and C36 on that line anyway, so it gets
+    // The board fits R34, R40, C33 and C36 on that line anyway, so it gets
     // the same filter as A and B. Those four parts are therefore stock for a
     // function that does not exist yet - worth knowing before anyone prunes
     // them from the BOM.
@@ -148,7 +148,7 @@ void InputReader::begin() {
     // B/D = ladder). Which physical direction closes which contact is
     // verified on the assembled board - swapping a pair here is the fix.
     //
-    // BOARD v0.9b: the encoder is no longer three bare contacts. Each line now
+    // ON THE BOARD the encoder is not three bare contacts. Each line now
     // carries 100 ohm in series at the contact (R38-R40), a 10 k pull-up and
     // 47 nF to ground (R32-R34, C31-C33) and 1 nF at the module pin
     // (C34-C36). The internal pull-ups below stay enabled on purpose: in
