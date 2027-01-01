@@ -1,0 +1,75 @@
+/* The fonts of the site, served from this folder so that no page has to contact
+   another company. The files are complete and unmodified, only packed as WOFF2,
+   because two of the three licences reserve the font name for unmodified
+   versions. Each licence is next to its font, in <family>-OFL.txt. */
+@font-face {
+    font-family: "Saira Condensed";
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url("SairaCondensed-Medium.woff2") format("woff2")
+}
+
+@font-face {
+    font-family: "Saira Condensed";
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    src: url("SairaCondensed-SemiBold.woff2") format("woff2")
+}
+
+@font-face {
+    font-family: "Saira Condensed";
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url("SairaCondensed-Bold.woff2") format("woff2")
+}
+
+@font-face {
+    font-family: "Barlow";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("Barlow-Regular.woff2") format("woff2")
+}
+
+@font-face {
+    font-family: "Barlow";
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url("Barlow-Medium.woff2") format("woff2")
+}
+
+@font-face {
+    font-family: "Barlow";
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    src: url("Barlow-SemiBold.woff2") format("woff2")
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("IBMPlexMono-Regular.woff2") format("woff2")
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url("IBMPlexMono-Medium.woff2") format("woff2")
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    src: url("IBMPlexMono-SemiBold.woff2") format("woff2")
+}

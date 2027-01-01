@@ -8,14 +8,14 @@ Thank you for your interest in contributing. The project is open source and cont
 - 💡 **Feature proposal** - open an *Issue* with the `enhancement` label, but check the wish list below first.
 - 🔧 **Code** - a pull request following the instructions below.
 - 📖 **Documentation** - improvements to the wiki, to the assembly instructions, translations.
-- 🔬 **Testing** - compatibility reports for diagnostic tools we have not tested are very valuable (state the tool model, the simulator firmware version and a traffic capture if possible).
+- 🔬 **Testing** - compatibility reports for diagnostic tools we have not tested are very valuable (state the tool model, the simulator firmware version and a traffic capture if possible). A log or a capture from a real car can contain its VIN (the vehicle identification number), and issues are public, so remove the VIN before you attach it.
 
 ## Bug report - what to include
 
 1. **Hardware configuration:** the build (breadboard with the module on an adapter, or the dedicated board), and the board revision.
 2. **Firmware version** (git commit or release tag).
 3. **Steps to reproduce** and expected versus actual behaviour.
-4. For protocol problems: a **CAN traffic capture** (candump or an analyser) or at least a hexadecimal dump of the request and the response, plus the diagnostic tool model.
+4. For protocol problems: a **CAN traffic capture** (candump or an analyser) or at least a hexadecimal dump of the request and the response, plus the diagnostic tool model. Remove the VIN if the capture comes from a real car.
 
 ## Pull request procedure
 

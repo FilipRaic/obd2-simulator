@@ -20,10 +20,7 @@
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="OBD-II Simulator, an open-source ECU simulator board">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-          rel="stylesheet">
+    <link rel="stylesheet" href="fonts/fonts.css">
     <!-- Favicon: the MIL "check engine" lamp from the hero, inlined so the page stays a single file.
          SVG for modern browsers, the PNG below is the fallback for those that ignore SVG icons. -->
     <link rel="icon" type="image/svg+xml"
@@ -38,7 +35,7 @@
             --line: #1e2936;
             --ink: #e8eef4;
             --ink-dim: #8fa0b0;
-            --ink-faint: #5c6b7a;
+            --ink-faint: #768899;
             --amber: #ffb000; /* MIL "check engine" amber */
             --amber-soft: rgba(255, 176, 0, .12);
             --ok: #37c978; /* CAN dominant / pass */
@@ -1029,17 +1026,17 @@
     </div>
 </header>
 
-<!-- The site has no server, so FormSubmit (formsubmit.co) relays the form to
-     email. The endpoint is FormSubmit's alias of the maintainer's address, so
-     the address itself is not public. "GitHub issue" opens a pre-filled issue
-     instead and sends nothing. -->
+<!-- The site has no server and the form sends nothing by itself. "Email" opens
+     the visitor's own email app with the message filled in, "GitHub issue"
+     opens a pre-filled issue. Sending straight from the page is turned off,
+     see FB_FORM_ID in the script below. -->
 <main id="content">
 <section id="feedback" class="fb-page">
     <div class="wrap">
         <span class="eyebrow" data-i18n="fb.eyebrow">Feedback</span>
         <h1 class="fb-h1" data-i18n="fb.h2">Tell us what you think</h1>
         <p class="lead-p" data-i18n="fb.lead">Found a bug, have an idea, a question, or tried the simulator with your
-            own diagnostic tool? Write here. It goes straight to the developer's inbox, no account needed.</p>
+            own diagnostic tool? Write it here, then send it from your own email app or open it as a GitHub issue.</p>
 
         <form id="fbForm" class="fb" novalidate>
             <fieldset>
@@ -1071,7 +1068,7 @@
                        placeholder="For example board v0.7, an ELM327 adapter, the Torque app">
             </label>
 
-            <div id="fbFilesField">
+            <div id="fbFilesField" hidden>
                 <label><span class="lbl" data-i18n="fb.files">Attachments <span class="opt">(optional, up to 3
                     files)</span></span>
                     <input type="file" id="fbFiles" multiple
@@ -1080,32 +1077,40 @@
                 <ul id="fbFileList" class="fb-files"></ul>
                 <p class="fb-hint" data-i18n="fb.files.hint">Photos, screenshots, PDFs and text logs (.txt, .csv,
                     .log), up to 8 MB in total. Photos are shrunk and their location data is removed before
-                    sending.</p>
+                    sending. PDFs, logs and all file names are sent unchanged.</p>
             </div>
 
-            <label id="fbVideoField"><span class="lbl" data-i18n="fb.video">Video link <span class="opt">(optional)</span></span>
+            <label id="fbVideoField" hidden><span class="lbl" data-i18n="fb.video">Video link <span class="opt">(optional)</span></span>
                 <input type="url" name="video" maxlength="300" autocomplete="off"
                        placeholder="https://" data-i18n-ph="fb.video.ph">
             </label>
 
-            <p id="fbGithubHint" class="fb-hint" hidden data-i18n="fb.gh.hint">On GitHub you can drag photos, videos
-                and logs straight into the issue text.</p>
+            <p class="fb-hint" data-i18n="fb.vin">Logs and CAN captures from a real car can contain its VIN, the
+                vehicle identification number. Please remove it before you send them.</p>
 
             <fieldset>
                 <legend data-i18n="fb.via">Send via</legend>
+                <label class="pill" id="fbFormPill" hidden><input type="radio" name="via" value="form"><span
+                        data-i18n="fb.via.form">This page</span></label>
                 <label class="pill"><input type="radio" name="via" value="email" checked><span
                         data-i18n="fb.via.email">Email</span></label>
                 <label class="pill"><input type="radio" name="via" value="github"><span
                         data-i18n="fb.via.github">GitHub issue</span></label>
             </fieldset>
 
-            <label id="fbEmailField"><span class="lbl" data-i18n="fb.email">Your email <span class="opt">(optional,
+            <p id="fbMailHint" class="fb-hint" data-i18n="fb.mail.hint">You can attach photos and logs in your email
+                app. If no app opens, write to <a href="mailto:raic.filip@gmail.com">raic.filip@gmail.com</a>.</p>
+            <p id="fbGithubHint" class="fb-hint" hidden data-i18n="fb.gh.hint">The button passes your summary, details
+                and setup to GitHub inside the link. The issue becomes public when you submit it there. You can drag
+                photos, videos and logs straight into the issue text.</p>
+
+            <label id="fbEmailField" hidden><span class="lbl" data-i18n="fb.email">Your email <span class="opt">(optional,
                 only if you want a reply)</span></span>
                 <input type="email" name="email" maxlength="200" autocomplete="email" placeholder="you@example.com">
             </label>
 
             <!-- spam trap, hidden from people -->
-            <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input class="honey" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <div class="end">
                 <p id="fbStatus" class="status" role="status" aria-live="polite"></p>
@@ -1119,10 +1124,9 @@
             <p><a href="#feedback" id="fbAgain" data-i18n="fb.again">Send more feedback</a></p>
         </div>
 
-        <p class="fb-note" data-i18n="fb.note">Email is relayed by <a href="https://formsubmit.co/"
-                rel="noopener">FormSubmit</a>, because this website has no server of its own. What you write and your
-            email address, if you give one, are used only to answer you. Attachments are passed on by email and not
-            stored on any server.</p>
+        <p class="fb-note" data-i18n="fb.note">This page stores nothing and sends nothing until you press the button.
+            What happens with your message afterwards is in the <a href="privacy.html" data-lang-link>privacy
+                policy</a>.</p>
     </div>
 </section>
 </main>
@@ -1132,6 +1136,7 @@
         <span data-i18n="foot.1">OBD-II Simulator - an open-source project</span>
         <span data-i18n="foot.2">Code and schematics under the <a
                 href="https://github.com/FilipRaic/obd2-simulator/blob/master/LICENSE" rel="noopener">MIT licence</a></span>
+        <a href="privacy.html" data-lang-link data-i18n="foot.3">Privacy policy</a>
     </div>
 </footer>
 
@@ -1154,9 +1159,10 @@
             "nav.feedback": "Povratne informacije",
             "foot.1": "OBD-II Simulator - projekt otvorenog izvora",
             "foot.2": "Kod i sheme pod <a href=\"https://github.com/FilipRaic/obd2-simulator/blob/master/LICENSE\" rel=\"noopener\">MIT licencom</a>",
+            "foot.3": "Pravila privatnosti",
             "fb.eyebrow": "Povratne informacije",
             "fb.h2": "Recite nam što mislite",
-            "fb.lead": "Pronašli ste grešku, imate ideju ili pitanje, ili ste simulator isprobali sa svojim dijagnostičkim alatom? Napišite ovdje. Poruka ide izravno razvojnom programeru, račun nije potreban.",
+            "fb.lead": "Pronašli ste grešku, imate ideju ili pitanje, ili ste simulator isprobali sa svojim dijagnostičkim alatom? Napišite to ovdje, a zatim pošaljite iz svoje aplikacije za e-poštu ili otvorite kao GitHub issue.",
             "fb.kind": "O čemu se radi?",
             "fb.k.bug": "Greška",
             "fb.k.idea": "Ideja",
@@ -1170,10 +1176,10 @@
             "fb.setup": "Postav <span class=\"opt\">(neobavezno)</span>",
             "fb.setup.ph": "Na primjer pločica v0.7, ELM327 adapter, aplikacija Torque",
             "fb.files": "Privitci <span class=\"opt\">(neobavezno, najviše 3 datoteke)</span>",
-            "fb.files.hint": "Fotografije, snimke zaslona, PDF i tekstualni zapisi (.txt, .csv, .log), ukupno do 8 MB. Fotografije se prije slanja smanje, a podaci o lokaciji se uklone.",
+            "fb.files.hint": "Fotografije, snimke zaslona, PDF i tekstualni zapisi (.txt, .csv, .log), ukupno do 8 MB. Fotografije se prije slanja smanje, a podaci o lokaciji se uklone. PDF, zapisi i svi nazivi datoteka šalju se nepromijenjeni.",
             "fb.video": "Link na video <span class=\"opt\">(neobavezno)</span>",
             "fb.video.ph": "https://",
-            "fb.gh.hint": "Na GitHubu fotografije, video i zapise možete povući izravno u tekst issuea.",
+            "fb.gh.hint": "Gumb prenosi sažetak, detalje i postav GitHubu u samoj poveznici. Issue postaje javan kad ga tamo pošaljete. Fotografije, video i zapise možete povući izravno u tekst issuea.",
             "fb.err.count": "Najviše 3 datoteke.",
             "fb.err.type": "Vrsta datoteke nije podržana: {0}",
             "fb.err.size": "Privitci su zajedno preveliki ({0}). Najviše je 8 MB.",
@@ -1181,23 +1187,30 @@
             "fb.err.video": "Link na video ne izgleda ispravno.",
             "fb.preparing": "Pripremam privitke",
             "fb.via": "Pošalji kao",
+            "fb.via.form": "Ova stranica",
             "fb.via.email": "E-pošta",
+            "fb.vin": "Zapisi i CAN snimke iz stvarnog automobila mogu sadržavati VIN, identifikacijski broj vozila. Uklonite ga prije slanja.",
+            "fb.mail.hint": "Fotografije i zapise možete priložiti u aplikaciji za e-poštu. Ako se nijedna aplikacija ne otvori, pišite na <a href=\"mailto:raic.filip@gmail.com\">raic.filip@gmail.com</a>.",
+            "fb.msg.form": "Šalje poruku s ove stranice. Račun nije potreban.",
+            "fb.btn.form": "Pošalji",
+            "fb.mailOpened": "Dovršite poruku u aplikaciji za e-poštu. Vaš tekst ostaje ovdje dok ne zatvorite stranicu.",
+            "fb.mailLong": "Poruka je preduga za prijenos, pa su popunjeni samo primatelj i naslov. Kopirajte detalje u poruku.",
             "fb.via.github": "GitHub issue",
             "fb.email": "Vaša e-pošta <span class=\"opt\">(neobavezno, samo ako želite odgovor)</span>",
             "fb.thanks": "Hvala!",
             "fb.again": "Pošalji još",
-            "fb.note": "E-poštu prosljeđuje <a href=\"https://formsubmit.co/\" rel=\"noopener\">FormSubmit</a>, jer ova stranica nema vlastiti poslužitelj. Ono što napišete i vaša adresa e-pošte, ako je navedete, koriste se samo za odgovor. Privitci se prosljeđuju e-poštom i ne spremaju se ni na jednom poslužitelju.",
-            "fb.msg.email": "Poruka ide izravno u sandučić razvojnog programera. Račun nije potreban.",
+            "fb.note": "Ova stranica ništa ne sprema i ništa ne šalje dok ne pritisnete gumb. Što se poslije događa s porukom piše u <a href=\"privacy.html\" data-lang-link>pravilima privatnosti</a>.",
+            "fb.msg.email": "Otvara vašu aplikaciju za e-poštu s ispunjenom porukom. Poruka ide tek kad je tamo pošaljete.",
             "fb.msg.github": "Otvara unaprijed ispunjen javni issue na GitHubu. Potreban je GitHub račun.",
-            "fb.btn.email": "Pošalji",
+            "fb.btn.email": "Otvori e-poštu",
             "fb.btn.github": "Nastavi na GitHubu",
             "fb.err.title": "Napišite sažetak u jednom retku.",
             "fb.err.email": "Adresa e-pošte ne izgleda ispravno. Ispravite je ili ostavite polje prazno.",
-            "fb.sending": "Šaljem. FormSubmitu ponekad treba i do minute, ostavite stranicu otvorenom.",
+            "fb.sending": "Šaljem. Ostavite stranicu otvorenom.",
             "fb.timeout": "odgovor nije stigao ni nakon dvije minute",
             "fb.sent": "Vaša poruka je poslana.",
             "fb.sentGithub": "Dovršite issue na GitHubu, u kartici koja se upravo otvorila.",
-            "fb.fail": "Slanje nije uspjelo ({0}). Pokušajte ponovno ili odaberite GitHub issue.",
+            "fb.fail": "Slanje nije uspjelo ({0}). Pokušajte ponovno ili odaberite e-poštu.",
 
         };
 
@@ -1206,17 +1219,21 @@
             "html.title": "OBD-II Simulator - feedback",
             "html.desc": "Report a bug, suggest an idea, ask a question or send a compatibility report for the OBD-II Simulator, an open-source ECU simulator board.",
             "nav.aria": "Main navigation",
-            "fb.msg.email": "Sent straight to the developer's inbox. No account needed.",
+            "fb.msg.form": "Sends the message from this page. No account needed.",
+            "fb.msg.email": "Opens your email app with the message filled in. It is sent only when you send it there.",
             "fb.msg.github": "Opens a pre-filled public issue on GitHub. You need a GitHub account.",
-            "fb.btn.email": "Send",
+            "fb.btn.form": "Send",
+            "fb.btn.email": "Open email",
             "fb.btn.github": "Continue on GitHub",
             "fb.err.title": "Please write a one line summary.",
             "fb.err.email": "That email address doesn't look right. Fix it or leave it empty.",
-            "fb.sending": "Sending. FormSubmit sometimes needs up to a minute, please keep this page open.",
+            "fb.sending": "Sending. Please keep this page open.",
+            "fb.mailOpened": "Finish the message in your email app. Your text stays here until you close the page.",
+            "fb.mailLong": "The message is too long to hand over, so only the recipient and the subject are filled in. Please copy the details into it.",
             "fb.timeout": "no answer after two minutes",
             "fb.sent": "Your feedback was sent.",
             "fb.sentGithub": "Finish the issue on GitHub, in the tab that just opened.",
-            "fb.fail": "Couldn't send it ({0}). Please try again, or choose GitHub issue above.",
+            "fb.fail": "Couldn't send it ({0}). Please try again, or choose Email above.",
             "fb.err.count": "Three files at most.",
             "fb.err.type": "This kind of file isn't supported: {0}",
             "fb.err.size": "The attachments are too large together ({0}). The limit is 8 MB.",
@@ -1274,15 +1291,39 @@
         });
 
         /* ============================================================
-           Feedback form: email through FormSubmit, or a pre-filled
-           GitHub issue. Same pattern as the form on the PinList site.
+           Feedback form: the visitor's own email app, a pre-filled
+           GitHub issue, or (turned off) a form service.
            ============================================================ */
-        const FB_ENDPOINT = "https://formsubmit.co/ajax/c1b44d8c0e8e8c7d5eb802ea9cf41123";
-        /* FormSubmit's AJAX endpoint drops file fields (checked 2.12.2026.:
-           the email arrived without the attachment), so a message with
-           attachments goes to the plain endpoint as an ordinary form post.
-           FormSubmit then sends the browser back here with ?sent=1. */
-        const FB_FORM = "https://formsubmit.co/c1b44d8c0e8e8c7d5eb802ea9cf41123";
+        const FB_MAIL = "raic.filip@gmail.com";
+
+        /* TODO: sending straight from this page is TURNED OFF while FB_FORM_ID
+           is empty. The page then hides the "This page" choice, the attachments,
+           the video link and the reply address, and never contacts the service.
+
+           Reason: the service used before, FormSubmit, went offline on
+           30.12.2026. and its replacement needs an account.
+
+           The code below is written for Forminit (forminit.com, UXPLUS LTD,
+           London, data on AWS in Ireland). Checked on 01.01.2027.: the free plan
+           has 1 form, 250 messages a month and 25 MB of attachments per message,
+           one free account per person, and keeps messages until they are deleted.
+           It records the sender's IP address, approximate location, browser and
+           the page address with every message.
+
+           To turn it on:
+           1. Create an account on forminit.com and a form in it. Check that the
+              limits above still hold.
+           2. In Form Settings set the authentication mode to Public, and under
+              Authorized domains allow filipraic.github.io.
+           3. Ask Forminit for the signed data processing agreement.
+           4. Put the form ID in FB_FORM_ID. The hidden parts show up by themselves.
+           5. Add Forminit to privacy.html in English and Croatian: who they are,
+              what they record (see above), that data is stored in Ireland and how
+              long messages are kept. Update "The website" in the README too.
+           6. Send one test message with an attachment from the published page and
+              delete it from Forminit afterwards. */
+        const FB_FORM_ID = "";
+        const FB_ENDPOINT = "https://forminit.com/f/" + FB_FORM_ID;
         const FB_REPO = "https://github.com/FilipRaic/obd2-simulator";
         const FB_KINDS = {
             bug: {prefix: "Bug", label: "bug"},
@@ -1308,13 +1349,14 @@
             const v = fbVia();
             fbSetStatus(dict("fb.msg." + v));
             fbSend.textContent = dict("fb.btn." + v);
-            document.getElementById("fbEmailField").hidden = v !== "email";
-            document.getElementById("fbFilesField").hidden = v !== "email";
-            document.getElementById("fbVideoField").hidden = v !== "email";
+            ["fbEmailField", "fbFilesField", "fbVideoField"].forEach(id => {
+                document.getElementById(id).hidden = v !== "form";
+            });
+            document.getElementById("fbMailHint").hidden = v !== "email";
             document.getElementById("fbGithubHint").hidden = v !== "github";
         }
 
-        /* Attachments, email only. Photos are redrawn on a canvas, which
+        /* Attachments, only when sending from this page. Photos are redrawn on a canvas, which
            shrinks them and drops their EXIF data (GPS position included).
            Everything else goes as it is, within the type and size limits. */
         const FB_MAX_FILES = 3, FB_MAX_BYTES = 8 * 1024 * 1024, FB_MAX_SIDE = 1600;
@@ -1379,7 +1421,8 @@
                         throw new Error(dict("fb.err.image").replace("{0}", f.name));
                     }
                 } else if (FB_OTHER.test(f.name)) {
-                    out.push(f);
+                    /* The service does not take .log, so it goes as plain text. */
+                    out.push(/\.log$/i.test(f.name) ? new File([f], f.name + ".txt", {type: "text/plain"}) : f);
                 } else {
                     throw new Error(dict("fb.err.type").replace("{0}", f.name));
                 }
@@ -1413,8 +1456,7 @@
         document.getElementById("fbAgain").addEventListener("click", () => {
             fbForm.reset();
             fbFileList.innerHTML = "";
-            if (location.search.includes("sent=1"))
-                history.replaceState(null, "", location.pathname + (lang === "hr" ? "?lang=hr" : ""));
+            if (FB_FORM_ID) fb.via.value = "form";
             fbForm.hidden = false;
             fbThanks.hidden = true;
             fbSend.disabled = false;
@@ -1428,12 +1470,12 @@
                 fb.title.focus();
                 return;
             }
-            if (fbVia() === "email" && fb.email.value.trim() && !fb.email.checkValidity()) {
+            if (fbVia() === "form" && fb.email.value.trim() && !fb.email.checkValidity()) {
                 fbSetStatus(dict("fb.err.email"), true);
                 fb.email.focus();
                 return;
             }
-            if (fbVia() === "email" && fb.video.value.trim() && !fb.video.checkValidity()) {
+            if (fbVia() === "form" && fb.video.value.trim() && !fb.video.checkValidity()) {
                 fbSetStatus(dict("fb.err.video"), true);
                 fb.video.focus();
                 return;
@@ -1444,6 +1486,22 @@
                 if (m.label) q.set("labels", m.label);
                 window.open(FB_REPO + "/issues/new?" + q, "_blank", "noopener");
                 fbDone(dict("fb.sentGithub"));
+                return;
+            }
+            if (fbVia() === "email") {
+                /* Windows cuts off links longer than about 2000 characters. */
+                const to = "mailto:" + FB_MAIL + "?subject=" + encodeURIComponent("OBD-II Simulator: " + m.title);
+                const full = to + "&body=" + encodeURIComponent(m.body.replace(/\n/g, "\r\n"));
+                const fits = full.length <= 1900;
+                const a = document.createElement("a");
+                a.href = fits ? full : to;
+                a.click();
+                fbSetStatus(dict(fits ? "fb.mailOpened" : "fb.mailLong"));
+                return;
+            }
+            /* Only a program fills in the hidden field, so nothing is sent. */
+            if (fb.website.value) {
+                fbDone(dict("fb.sent"));
                 return;
             }
             fbSend.disabled = true;
@@ -1463,28 +1521,17 @@
             const put = (k, v) => {
                 if (v) body.append(k, v);
             };
-            put("_subject", "OBD-II Simulator: " + m.title);
-            put("_template", "box");
-            body.append("_honey", fb._honey.value);
-            put("email", fb.email.value.trim()); /* FormSubmit uses it as Reply-To */
-            put("type", fb.kind.value);
-            put("summary", fb.title.value.trim());
-            put("setup", fb.setup.value.trim());
-            put("video", fb.video.value.trim());
-            put("message", m.body);
-            put("language", lang);
-            if (files.length) {
-                try {
-                    fbPostWithFiles(body, files);
-                } catch (err) {
-                    fbSend.disabled = false;
-                    fbSetStatus(dict("fb.fail").replace("{0}", err.message || "browser"), true);
-                }
-                return;
-            }
+            put("fi-text-subject", "OBD-II Simulator: " + m.title);
+            put("fi-sender-email", fb.email.value.trim());
+            put("fi-text-type", fb.kind.value);
+            put("fi-text-setup", fb.setup.value.trim());
+            put("fi-url-video", fb.video.value.trim());
+            put("fi-text-message", m.body);
+            put("fi-text-language", lang);
+            files.forEach(f => body.append("fi-file-attachments[]", f, f.name));
             try {
-                /* FormSubmit answers only after it has sent the email, which
-                   can take a minute. Give up after two. */
+                /* A slow connection needs time for the attachments. Give up
+                   after two minutes. */
                 const ctl = new AbortController();
                 const timer = setTimeout(() => ctl.abort(), 120000);
                 let res;
@@ -1509,45 +1556,12 @@
             }
         });
 
-        /* An ordinary form post carries the fields and the prepared files.
-           The files go in through DataTransfer, because a file input cannot
-           be given a File any other way. */
-        function fbPostWithFiles(fields, files) {
-            const form = document.createElement("form");
-            form.method = "POST";
-            form.action = FB_FORM;
-            form.enctype = "multipart/form-data";
-            form.hidden = true;
-            const back = new URL(location.href);
-            back.search = "?sent=1" + (lang === "hr" ? "&lang=hr" : "");
-            back.hash = "";
-            fields.set("_next", back.href);
-            fields.set("_captcha", "false");
-            fields.forEach((v, k) => {
-                const i = document.createElement("input");
-                i.type = "hidden";
-                i.name = k;
-                i.value = v;
-                form.appendChild(i);
-            });
-            files.forEach((f, n) => {
-                const dt = new DataTransfer();
-                dt.items.add(f);
-                const i = document.createElement("input");
-                i.type = "file";
-                i.name = "attachment" + (n + 1);
-                i.files = dt.files;
-                form.appendChild(i);
-            });
-            document.body.appendChild(form);
-            form.submit();
-        }
-
         /* English unless the link that opened the page asked for Croatian. */
-        const fbQuery = new URLSearchParams(location.search);
-        applyLang(fbQuery.get("lang") === "hr" ? "hr" : "en");
-        /* Back from FormSubmit after a message with attachments. */
-        if (fbQuery.get("sent") === "1") fbDone(dict("fb.sent"));
+        if (FB_FORM_ID) {
+            document.getElementById("fbFormPill").hidden = false;
+            fb.via.value = "form";
+        }
+        applyLang(new URLSearchParams(location.search).get("lang") === "hr" ? "hr" : "en");
     })();
 </script>
 </body>

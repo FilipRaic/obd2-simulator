@@ -38,9 +38,10 @@ Developing and testing diagnostic tools and applications normally requires a rea
 /include, /src Portable protocol core (C++17, no external dependencies): the obd and sim modules
 /firmware      PlatformIO project: the hal, can, app, ui and storage modules, plus the bring-up tools
 /hardware      The v0.7 KiCad board project, the scripts that generate it, Gerber files, purchase lists and schematics
-/docs          Project documentation: design specifications, the change log and the map of coupled files
 /scenarios     Example simulation scenarios in JSON format
 /tests         Unit tests of the protocol functions (they also run on a development computer)
+/web           The project website, with its privacy policy
+/wiki          The source of this wiki
 ```
 
 ## Licence and standards
