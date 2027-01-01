@@ -41,11 +41,21 @@ the page itself is skipped, because neither can be shown in a README:
 |---|---|
 | [The user interface demo](https://filipraic.github.io/obd2-simulator/UI-demo/) | the screens `firmware/src/ui/screens/` draws on the display, redrawn in a browser and walked with the same encoder and joystick controls the device has, so the interface can be tried before anything is built |
 | [The interactive board view](https://filipraic.github.io/obd2-simulator/OBD2-board-v0.7/) | the v0.7 board drawn in the browser, with the tracks, the ground pour, the vias, the pads and the components as five layers that switch on and off, and a tooltip on every part. Generated from `obd2-simulator.kicad_pcb` by `hardware/kicad/scripts/generate_pcb_html.py` |
-| [Feedback](https://filipraic.github.io/obd2-simulator/feedback.html) | a form for bug reports, ideas, questions and tool compatibility reports, sent by email with optional attachments or opened as a GitHub issue |
+| [Feedback](https://filipraic.github.io/obd2-simulator/feedback.html) | a form for bug reports, ideas, questions and tool compatibility reports. It opens the message in your own email app or as a pre-filled GitHub issue, and sends nothing by itself |
+| [Privacy policy](https://filipraic.github.io/obd2-simulator/privacy.html) | what data the website and its author receive, why and for how long |
 
 The pages live in [`web/`](web/) and go live through
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) whenever a change to
 that folder reaches `master`.
+
+The website sets no cookies, stores nothing in the browser and loads everything,
+fonts included, from its own address. Keep it that way: a page that contacts
+another company needs a change in `web/privacy.html` first.
+
+The feedback form also has code for sending a message straight from the page
+through [Forminit](https://forminit.com). It is turned off while `FB_FORM_ID` in
+[`web/feedback.html`](web/feedback.html) is empty, and the comment next to it
+lists the steps to turn it on.
 
 ## Where to read what
 
@@ -131,3 +141,18 @@ powershell -ExecutionPolicy Bypass -File hardware\kicad\scripts\regen_outputs.ps
 so **discards the hand-tuned silkscreen**. If no copper moved, run only
 `regen_outputs.ps1`. Every step of the chain, what it writes and where, is in
 [`hardware/kicad/scripts/README.md`](hardware/kicad/scripts/README.md).
+
+## Licences
+
+The project is under the [MIT licence](LICENSE). Some files in it come from
+others and keep their own licence:
+
+| What | Where | Licence |
+|---|---|---|
+| Barlow, Saira Condensed and IBM Plex Mono fonts | `web/fonts/` | SIL Open Font License 1.1, the full text is next to each font in `*-OFL.txt` |
+| CH224K footprint, which closely follows `SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm` from the KiCad libraries | `hardware/kicad/footprints/obd2.pretty/` | [CC-BY-SA 4.0 with the KiCad exception](https://www.kicad.org/libraries/license/) |
+| Stock KiCad footprints used on the board | inside `hardware/kicad/obd2-simulator.kicad_pcb` | the same, and the exception allows their use in a design without further conditions |
+
+The firmware libraries (TFT_eSPI, ArduinoJson and the Arduino core for ESP32)
+are downloaded by PlatformIO and are not part of the repository. Anyone who
+publishes a compiled firmware image has to include their licence texts.

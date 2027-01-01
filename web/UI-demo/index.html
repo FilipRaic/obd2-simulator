@@ -88,7 +88,7 @@ header .sub{color:var(--silk-dim);font-size:13px;margin-left:auto;text-align:rig
 .column .axis{position:absolute;left:-1px;top:0;bottom:0;width:1px}
 .ctl{margin-bottom:var(--gap,18px)}
 .ctl .silk{display:block;margin-bottom:6px}
-.mm{color:var(--enig-dim);font-weight:400;letter-spacing:.08em}
+.mm{color:#a68a2c;font-weight:400;letter-spacing:.08em}
 
 .pad{
   background:#14171501;border:1px solid var(--edge);border-radius:4px;
@@ -149,6 +149,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--enig);outl
 .legend b{color:var(--silk);font-weight:600}
 kbd{font:11px/1 ui-monospace,Consolas,monospace;border:1px solid var(--edge);
   border-radius:3px;padding:2px 5px;color:var(--silk)}
+
+.foot{margin-top:30px;border-top:1px solid var(--edge);padding-top:16px;font-size:13px}
+.foot a{color:var(--silk-dim)}
 
 @media (max-width:820px){
   :root{--px:1.5}
@@ -242,6 +245,8 @@ kbd{font:11px/1 ui-monospace,Consolas,monospace;border:1px solid var(--edge);
        <kbd>Enter</kbd> select, <kbd>,</kbd><kbd>.</kbd> encoder,
        <kbd>c</kbd> <kbd>x</kbd> <kbd>Esc</kbd></div>
 </div>
+
+<div class="foot"><a href="../privacy.html" id="privacyLink" data-i18n="privacy">Privacy policy</a></div>
 
 </div>
 
@@ -556,8 +561,7 @@ document.addEventListener("keydown", e => {
    zato nema data-i18n.
 
    Engleski je zadan i stoji u samom markupu, hrvatski je u rjecniku nize.
-   Izbor se pamti pod istim kljucem kao na glavnoj stranici, pa jezik prati
-   posjetitelja s jedne stranice na drugu.
+   Izbor se namjerno ne pamti, pa svako ucitavanje krece na engleskom.
    ───────────────────────────────────────────────────────────────────────── */
 const HR = {
   "html.lang":"hr",
@@ -580,7 +584,8 @@ const HR = {
   "lg5":"<b>CONFIRM</b> sprema, <b>CLEAR</b> poništava, <b>RETURN</b> vraća natrag",
   "lg6":"<b>Greške</b> - klik odabire kod, lijevo i desno mijenjaju stanje",
   "lg7":"<b>CLEAR</b> bez odabranog koda pita prije brisanja svih",
-  "lg8":"Tipkovnica: <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>\n       <kbd>Enter</kbd> odabir, <kbd>,</kbd><kbd>.</kbd> enkoder,\n       <kbd>c</kbd> <kbd>x</kbd> <kbd>Esc</kbd>"
+  "lg8":"Tipkovnica: <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>\n       <kbd>Enter</kbd> odabir, <kbd>,</kbd><kbd>.</kbd> enkoder,\n       <kbd>c</kbd> <kbd>x</kbd> <kbd>Esc</kbd>",
+  "privacy":"Pravila privatnosti"
 };
 const EN_EXTRA = {
   "html.lang":"en",
@@ -608,6 +613,7 @@ function applyLang(next){
   if (ariaNode) ariaNode.setAttribute("aria-label", dict("knobAria"));
   document.documentElement.setAttribute("lang", dict("html.lang"));
   document.title = dict("html.title");
+  document.getElementById("privacyLink").setAttribute("href", "../privacy.html" + (lang === "hr" ? "?lang=hr" : ""));
   document.querySelectorAll("#langSwitch button").forEach(b => {
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   });

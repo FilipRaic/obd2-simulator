@@ -51,7 +51,7 @@ User scenarios are written in **JSON format** into the `/scenarios` folder of th
 
 > The ESP32-S3 has **a single USB OTG controller**, so the PC link and the stick are not used at the same time. The TS3USB221 analogue mux switches the controller between the ports, and the USB stick takes precedence.
 
-A scenario defines the initial parameter values, the operating profile, the VIN and the faults to be activated. The `vin` field also changes what the device reports in mode 0x09, not only what is shown on the screen. If the field is absent, the factory VIN applies.
+A scenario defines the initial parameter values, the operating profile, the VIN and the faults to be activated. The `vin` field also changes what the device reports in mode 0x09, not only what is shown on the screen. If the field is absent, the factory VIN applies. Use an invented VIN, especially in a scenario you share, because the VIN of a real car can lead to its owner.
 
 ```json
 {

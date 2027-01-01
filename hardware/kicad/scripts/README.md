@@ -95,8 +95,9 @@ Two traps worth knowing before running it:
   is how a stale drawing once survived a regeneration.
 - **The interactive HTML view is generated, so a hand edit vanishes.** Its text
   is edited in `generate_pcb_html.py`: English in the template beside its
-  `data-i18n` key, Croatian in the `HR` dictionary in the same template. Its
-  final line prints the number of tracks, vias and footprints it drew (892, 73,
+  `data-i18n` key, Croatian in the `HR` dictionary just above it, and the
+  component descriptions in `DESC_EN` and `DESC_HR`. The script stops if a key
+  exists in only one language. Its final line prints the number of tracks, vias and footprints it drew (892, 73,
   103). If those differ from the numbers in `hardware/README.md`, the board was
   regenerated and the text was not.
 

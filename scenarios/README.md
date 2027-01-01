@@ -13,6 +13,8 @@ they are clamped to each sensor's valid range on load.
   MIL on, so `mil_on` is informative only.
 - `vin` is both shown in the UI and reported over the bus: loading a scenario
   passes it to `obd_set_vin()`, so mode 0x09 answers with it. Omit the key, or
-  set it to an empty string, and the default `WVWZZZ1KZAW000001` applies.
+  set it to an empty string, and the default `WVWZZZ1KZAW000001` applies. Use
+  an invented VIN in a scenario you share, because the VIN of a real car can
+  lead to its owner.
 
 Wiki page: **Usage**, on the repository wiki.
